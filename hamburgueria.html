@@ -130,7 +130,7 @@
     CANAIS.forEach(function(c,i){
       h += "<tr><td>"+c.n+"</td>"+
         "<td><input type='text' inputmode='decimal' id='tx"+i+"' value='"+String(c.tx).replace(".",",")+"'></td>"+
-        "<td><input type='text' inputmode='decimal' id='mg"+i+"' value='"+c.mg+"'></td></tr>";
+        "<td><input type='text' inputmode='decimal' id='mg"+i+"' value='"+String(c.mg).replace(".",",")+"'></td></tr>";
     });
     $("mtab").innerHTML = h;
     CANAIS.forEach(function(c,i){
