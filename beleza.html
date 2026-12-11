@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora da Beleza: unhas, cílios e sobrancelhas</title>
+<style>
+  /* Margem Gorda Beleza: ameixa #2E2440, segundo tom #43355C, lilás #B79CED, dourado #D9A441 */
+  *{box-sizing:border-box; margin:0}
+  body{
+    background:#F7F4FB; color:#2A2433;
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px; line-height:1.45;
+    padding-bottom:190px;
+  }
+  .wrap{max-width:440px; margin:0 auto; padding:0 14px}
+  header{background:#2E2440; padding:18px 0 16px; border-bottom:3px solid #B79CED}
+  header .wrap{display:flex; align-items:baseline; justify-content:space-between}
+  .logo{font-weight:800; font-size:1.05rem; color:#FFF; letter-spacing:.02em}
+  .logo em{font-style:normal; color:#B79CED}
+  .edicao{font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:#A79BC2}
+  h1{font-size:1.05rem; font-weight:700; margin:18px 0 2px; color:#2A2433}
+  .sub{color:#6B6478; font-size:.85rem; margin-bottom:14px}
+  .bloco{background:#FFFFFF; border:1px solid #E4DDF0; border-radius:14px;
+    padding:16px; margin-bottom:12px}
+  .bloco-t{font-size:.72rem; letter-spacing:.09em; text-transform:uppercase;
+    color:#5E43A8; font-weight:800; margin-bottom:12px}
+  label{display:block; font-weight:700; font-size:.85rem; margin-bottom:6px; color:#2A2433}
+  label small{font-weight:500; color:#6B6478}
+  input[type=text], select{
+    width:100%; padding:13px 12px; font-size:1.05rem; font-family:inherit;
+    color:#2A2433; background:#FFFFFF; border:1.5px solid #C9BEDD;
+    border-radius:10px}
+  select{padding:12px 10px; font-size:1rem}
+  input:focus, select:focus{outline:2px solid #B79CED; outline-offset:1px; border-color:#B79CED}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .campo-g{margin-bottom:12px}
+  .campo-g:last-child{margin-bottom:0}
+  details{margin-top:10px}
+  summary{cursor:pointer; font-weight:700; font-size:.85rem; color:#5E43A8;
+    list-style:none; padding:6px 0}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+ "; font-weight:800}
+  details[open] summary::before{content:"- "}
+  .chips{display:flex; gap:8px; margin-top:8px}
+  .chips button{flex:1; padding:10px 0; border-radius:10px; border:1.5px solid #C9BEDD;
+    background:#FFFFFF; color:#2A2433; font-family:inherit; font-weight:700;
+    font-size:.9rem; cursor:pointer}
+  .chips button.on{background:#B79CED; border-color:#B79CED; color:#2E2440}
+  .chips button:focus-visible{outline:2px solid #5E43A8; outline-offset:2px}
+  .minuto{background:#F1EBFB; border:1px solid #D9CCF2; border-radius:10px;
+    padding:11px 12px; margin-top:12px; font-size:.88rem; color:#43355C}
+  .minuto .linha{display:flex; justify-content:space-between; align-items:center}
+  .minuto b{font-size:1.1rem; color:#2E2440; font-variant-numeric:tabular-nums}
+  .minuto small{color:#6B6478}
+  .resultado{position:fixed; left:0; right:0; bottom:0; background:#2E2440;
+    border-top:3px solid #B79CED; box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+  .resultado .wrap{padding:12px 14px 14px}
+  .res-linha{display:flex; align-items:flex-end; justify-content:space-between; gap:10px}
+  .res-rotulo{font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:#A79BC2}
+  .res-preco{font-size:2.1rem; font-weight:800; line-height:1.05;
+    font-variant-numeric:tabular-nums; color:#D9A441}
+  .res-exato{font-size:.76rem; color:#A79BC2; font-variant-numeric:tabular-nums}
+  .res-sobra{text-align:right; font-size:.8rem; color:#C9C0DA}
+  .res-sobra b{font-size:1.05rem; color:#3FBF8F; font-variant-numeric:tabular-nums}
+  .aviso{border-radius:10px; padding:9px 12px; font-size:.83rem; font-weight:600;
+    margin-top:8px; display:none; background:#FBEAE8; color:#C0392B}
+  .aviso.mostra{display:block}
+  .alerta{border-radius:10px; padding:10px 12px; font-size:.86rem; margin-top:10px; display:none}
+  .alerta.mostra{display:block}
+  .alerta.ruim{background:#FBEAE8; color:#A93226; border:1px solid #F0C4BE}
+  .alerta.meio{background:#FBF3E0; color:#8A5A12; border:1px solid #EBD3A0}
+  .alerta.bom{background:#EAF7F1; color:#0B7D57; border:1px solid #BFE3D3}
+  .prova{width:100%; border-collapse:collapse; font-size:.88rem; margin-top:6px}
+  .prova td{padding:7px 0; border-bottom:1px solid #E4DDF0; color:#4A4257}
+  .prova td:last-child{text-align:right; font-variant-numeric:tabular-nums; font-weight:700; color:#2A2433}
+  .prova tr.total td{border-bottom:none; color:#0B7D57; font-weight:800; font-size:.95rem}
+  .falta-box{background:#FBF3E0; border:1px solid #EBD3A0; border-radius:10px;
+    padding:11px 12px; font-size:.86rem; color:#6B4A10}
+  .falta-box b{color:#4A3208}
+  .nota{color:#857D93; font-size:.75rem; margin:14px 0 20px; text-align:center}
+  .reset{width:100%; padding:11px; border-radius:10px; border:1.5px solid #C9BEDD;
+    background:none; color:#6B6478; font-family:inherit; font-weight:700; cursor:pointer;
+    margin-bottom:8px}
+  .comprar{display:block;margin:14px 0 0;padding:14px;border-radius:12px;background:#2E2440;color:#fff;
+    text-align:center;font-weight:800;text-decoration:none;border-bottom:3px solid #B79CED}
+  .nota a{color:#5E43A8;font-weight:700}
+  a.volta{color:#5E43A8;font-weight:700;font-size:.85rem;text-decoration:none}
+</style>
+</head>
+<body>
+
+<noscript>
+  <div style="background:#FBEAE8;color:#C0392B;padding:14px;text-align:center;font-weight:700">
+    Para a calculadora funcionar, abra este arquivo no NAVEGADOR (Safari ou Chrome).
+    Na pré-visualização de arquivos os cálculos não rodam: toque em Compartilhar e escolha "Abrir no Safari" ou "Abrir com o Chrome".
+  </div>
+</noscript>
+
+<header>
+  <div class="wrap">
+    <div class="logo">MARGEM <em>GORDA</em> · BELEZA</div>
+    <div class="edicao">Edição 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Quanto cobrar por unha, cílios e sobrancelha?</h1>
+  <p class="sub">Monte o seu mês uma vez (fica salvo no celular). Depois é só escolher o serviço: o preço aparece embaixo, na hora.</p>
+
+  <div class="bloco">
+    <div class="bloco-t">1 · Meu mês</div>
+    <div class="campo-g">
+      <label for="fixos">Custos fixos do mês <small>R$: casa, água e luz, internet, agenda, DAS, marketing, limpeza, cursos e desgaste</small></label>
+      <input id="fixos" type="text" inputmode="decimal" placeholder="1.088,04">
+    </div>
+    <details id="detFixos">
+      <summary>Não sabe o total? Detalhe aqui que eu somo</summary>
+      <div class="grid2" style="margin-top:8px">
+        <div><label for="fxCasa"><small>Aluguel ou parte da casa</small></label><input class="fx" id="fxCasa" type="text" inputmode="decimal"></div>
+        <div><label for="fxAguaLuz"><small>Água e luz a mais</small></label><input class="fx" id="fxAguaLuz" type="text" inputmode="decimal"></div>
+        <div><label for="fxNet"><small>Internet e celular</small></label><input class="fx" id="fxNet" type="text" inputmode="decimal"></div>
+        <div><label for="fxAgenda"><small>Sistema de agenda</small></label><input class="fx" id="fxAgenda" type="text" inputmode="decimal"></div>
+        <div><label for="fxDas"><small>DAS do MEI</small></label><input class="fx" id="fxDas" type="text" inputmode="decimal"></div>
+        <div><label for="fxMkt"><small>Marketing</small></label><input class="fx" id="fxMkt" type="text" inputmode="decimal"></div>
+        <div><label for="fxLimp"><small>Limpeza e descartáveis</small></label><input class="fx" id="fxLimp" type="text" inputmode="decimal"></div>
+        <div><label for="fxCursos"><small>Cursos</small></label><input class="fx" id="fxCursos" type="text" inputmode="decimal"></div>
+        <div><label for="fxEquip"><small>Equipamentos (valor total)</small></label><input class="fx" id="fxEquip" type="text" inputmode="decimal"></div>
+        <div><label for="fxVida"><small>Vida útil (meses)</small></label><input class="fx" id="fxVida" type="text" inputmode="decimal"></div>
+        <div><label for="fxOutros"><small>Outros fixos</small></label><input class="fx" id="fxOutros" type="text" inputmode="decimal"></div>
+      </div>
+    </details>
+    <div class="campo-g" style="margin-top:12px">
+      <label for="prolabore">O SEU salário (pró-labore) <small>R$ por mês</small></label>
+      <input id="prolabore" type="text" inputmode="decimal" placeholder="3.500">
+    </div>
+    <div class="grid2">
+      <div><label for="horas"><small>Horas de agenda por semana</small></label><input id="horas" type="text" inputmode="decimal" placeholder="40"></div>
+      <div><label for="ocup"><small>Ocupação realista %</small></label><input id="ocup" type="text" inputmode="decimal" placeholder="68"></div>
+    </div>
+    <div class="chips" id="chipsOcup">
+      <button type="button" data-v="50">50%</button>
+      <button type="button" data-v="60">60%</button>
+      <button type="button" data-v="68" class="on">68%</button>
+      <button type="button" data-v="80">80%</button>
+    </div>
+    <div class="minuto">
+      <div class="linha"><span>Seu minuto de atendimento custa</span><b id="minCusto">-</b></div>
+      <small id="minDetalhe"></small>
+    </div>
+  </div>
+
+  <div class="bloco">
+    <div class="bloco-t">2 · O serviço</div>
+    <div class="campo-g">
+      <label for="exemplo">Serviços do exemplo <small>(preenche minutos, material e preço de hoje)</small></label>
+      <select id="exemplo"><option value="">Escolha um serviço do exemplo</option></select>
+    </div>
+    <div class="campo-g">
+      <label for="dur">Duração <small>minutos reais, da cliente sentar até limpar a mesa</small></label>
+      <input id="dur" type="text" inputmode="decimal" placeholder="90">
+      <div class="chips" id="chipsDur">
+        <button type="button" data-v="30">30</button>
+        <button type="button" data-v="60">60</button>
+        <button type="button" data-v="90" class="on">90</button>
+        <button type="button" data-v="150">150</button>
+      </div>
+    </div>
+    <div class="grid2 campo-g">
+      <div>
+        <label for="mat">Material <small>R$ por atendimento</small></label>
+        <input id="mat" type="text" inputmode="decimal" placeholder="12">
+      </div>
+      <div>
+        <label for="taxa">Maquininha <small>% média (Pix, débito e crédito)</small></label>
+        <input id="taxa" type="text" inputmode="decimal" placeholder="2">
+      </div>
+    </div>
+    <div class="campo-g">
+      <label for="com">Comissão ou cota do salão <small>%: é a dona? use 0</small></label>
+      <input id="com" type="text" inputmode="decimal" placeholder="0">
+      <div class="chips" id="chipsCom">
+        <button type="button" data-v="0" class="on">0%</button>
+        <button type="button" data-v="30">30%</button>
+        <button type="button" data-v="40">40%</button>
+        <button type="button" data-v="50">50%</button>
+      </div>
+    </div>
+    <div class="campo-g">
+      <label for="marg">Margem <small>%: o que sobra além de tudo, inclusive o seu salário</small></label>
+      <input id="marg" type="text" inputmode="decimal" placeholder="20">
+      <div class="chips" id="chipsMarg">
+        <button type="button" data-v="10">10%</button>
+        <button type="button" data-v="15">15%</button>
+        <button type="button" data-v="20" class="on">20%</button>
+        <button type="button" data-v="25">25%</button>
+      </div>
+    </div>
+    <div class="campo-g">
+      <label for="hoje">Preço que você cobra hoje <small>R$ (opcional)</small></label>
+      <input id="hoje" type="text" inputmode="decimal" placeholder="65">
+      <div class="alerta" id="alertaHoje"></div>
+    </div>
+  </div>
+
+  <div class="bloco">
+    <div class="bloco-t">Prova real</div>
+    <table class="prova" id="prova"></table>
+  </div>
+
+  <div class="bloco">
+    <div class="bloco-t">Custo de uma falta</div>
+    <div class="falta-box" id="faltaBox">-</div>
+  </div>
+
+  <button type="button" class="reset" id="btnReset">Restaurar o exemplo</button>
+  <a class="comprar" href="https://pay.kiwify.com.br/YnTgIKo?src=site" target="_blank" rel="noopener">Quero a Planilha da Beleza: pacotes, faltas e meta →</a>
+  <p class="nota">Mercado 2026 (capitais): pé e mão R$ 65 a R$ 95 · alongamento R$ 140 a R$ 200 · extensão de cílios R$ 140 a R$ 260 · design R$ 35 a R$ 75.<br>
+  Material, manutenção, pacotes e onde trabalhar: na <a href="https://pay.kiwify.com.br/YnTgIKo?src=site" target="_blank" rel="noopener">Planilha da Beleza (Excel)</a>.<br><br>
+  <a class="volta" href="index.html">← todas as calculadoras</a></p>
+</div>
+
+<div class="resultado">
+  <div class="wrap">
+    <div class="res-linha">
+      <div>
+        <div class="res-rotulo">Preço sugerido</div>
+        <div class="res-preco" id="preco90">-</div>
+        <div class="res-exato" id="precoExato"></div>
+      </div>
+      <div class="res-sobra" id="resLucro"></div>
+    </div>
+    <div class="aviso" id="avErro"></div>
+  </div>
+</div>
+
+<script>
+/* Motor: o mesmo da Planilha da Beleza (abas MEU MES e SERVICOS) e do manual.
+   custo do minuto = (fixos + pró-labore) / (horas por semana x 4,33 x 60 x ocupação)
+   preço = (minutos x custo do minuto + material) / (1 - taxa - comissão - margem), arredondado para ,90 */
+function preco90(x){
+  var fl = Math.floor(x);
+  return (x - fl > 0.9) ? fl + 1.9 : fl + 0.9;
+}
+function arredondaAcima10(x){
+  /* sobe para o próximo múltiplo de 10% (como ROUNDUP(x*10;0)/10 da planilha) */
+  return Math.ceil(+(x * 10).toFixed(9)) / 10;
+}
+function motorBeleza(d){
+  var r = {};
+  r.total = d.fixos + d.prolabore;
+  r.minutos = d.horas * 4.33 * 60 * d.ocup;
+  r.cMin = r.minutos > 0 ? r.total / r.minutos : 0;
+  r.tempo = d.dur * r.cMin;
+  r.custo = r.tempo + d.mat;
+  r.k = 1 - d.taxa - d.com;
+  r.minimo = r.k > 0 ? r.custo / r.k : null;
+  r.div = 1 - d.taxa - d.com - d.marg;
+  if (r.div > 0) {
+    r.exato = r.custo / r.div;
+    r.preco = preco90(r.exato);
+    r.lucro = r.preco * r.k - r.custo;
+  } else {
+    r.exato = null; r.preco = null; r.lucro = null;
+  }
+  r.falta = d.dur * r.cMin;
+  if (r.preco) {
+    r.faltaPct = r.falta / r.preco;
+    r.sinalCobre = arredondaAcima10(r.faltaPct);
+    r.sinal = Math.min(0.5, r.sinalCobre);
+    r.sinalValor = r.sinal * r.preco;
+  }
+  return r;
+}
+var EXEMPLOS = [
+  ["Pé e mão tradicional", 90, 12, 65],
+  ["Esmaltação em gel (mãos)", 75, 12, 60],
+  ["Alongamento em gel na tip", 150, 20, 170],
+  ["Alongamento em fibra de vidro", 120, 18, 130],
+  ["Manutenção do alongamento", 90, 10, 120],
+  ["Banho de gel ou blindagem", 120, 8, 90],
+  ["Remoção de alongamento ou gel", 45, 3, 30],
+  ["Design de sobrancelha", 30, 2, 35],
+  ["Design com henna", 60, 4, 50],
+  ["Brow lamination", 60, 10, 110],
+  ["Extensão de cílios (volume brasileiro)", 150, 25, 170],
+  ["Manutenção de cílios", 90, 12, 95]
+];
+var MES_EXEMPLO = {
+  fxCasa: "300", fxAguaLuz: "130", fxNet: "100", fxAgenda: "55", fxDas: "93,15",
+  fxMkt: "150", fxLimp: "80", fxCursos: "100", fxEquip: "2.876,15", fxVida: "36", fxOutros: "0",
+  prolabore: "3.500", horas: "40", ocup: "68", taxa: "2", com: "0", marg: "20"
+};
+
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmtBRL = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+  var fmtBRL3 = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:3,maximumFractionDigits:3});
+  var fmtInt = new Intl.NumberFormat("pt-BR",{maximumFractionDigits:0});
+  var fmtPct = function(x){ return (x*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%"; };
+
+  function num(el){
+    var v = String(el.value||"").trim();
+    if(!v) return 0;
+    if(v.indexOf(",")>-1){ v = v.replace(/\./g,"").replace(",","."); }
+    else if(/^\d{1,3}(\.\d{3})+$/.test(v)){ v = v.replace(/\./g,""); }
+    var n = parseFloat(v);
+    return isFinite(n) ? n : 0;
+  }
+  function pctv(el){ return num(el)/100; }
+  function txtNum(x){ return x.toLocaleString("pt-BR",{maximumFractionDigits:2}); }
+
+  var CAMPOS = ["fixos","prolabore","horas","ocup","dur","mat","taxa","com","marg","hoje"];
+  var FX = ["fxCasa","fxAguaLuz","fxNet","fxAgenda","fxDas","fxMkt","fxLimp","fxCursos","fxEquip","fxVida","fxOutros"];
+
+  function somaFixos(){
+    var s = 0, algum = false;
+    FX.forEach(function(id){
+      if(id==="fxEquip" || id==="fxVida") return;
+      var v = num($(id)); if(v>0){ algum = true; } s += v;
+    });
+    var eq = num($("fxEquip")), vida = num($("fxVida"));
+    if(eq>0 && vida>0){ s += eq/vida; algum = true; }
+    if(algum){
+      $("fixos").value = s.toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2});
+      $("fixos").dataset.exato = String(s);
+    }
+  }
+  function fixosAtual(){
+    /* usa o valor exato da soma (com o desgaste sem arredondar) enquanto o campo não for editado */
+    var el = $("fixos");
+    if(el.dataset.exato && el.value === Number(el.dataset.exato).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2})){
+      return Number(el.dataset.exato);
+    }
+    return num(el);
+  }
+
+  function dados(){
+    return {
+      fixos: fixosAtual(), prolabore: num($("prolabore")),
+      horas: num($("horas")), ocup: pctv($("ocup")),
+      dur: num($("dur")), mat: num($("mat")),
+      taxa: pctv($("taxa")), com: pctv($("com")), marg: pctv($("marg"))
+    };
+  }
+
+  function calc(){
+    var d = dados();
+    var r = motorBeleza(d);
+    if(r.cMin>0){
+      $("minCusto").textContent = fmtBRL3.format(r.cMin);
+      $("minDetalhe").textContent = "hora: "+fmtBRL.format(r.cMin*60)+" · minutos vendidos no mês: "+fmtInt.format(r.minutos);
+    } else {
+      $("minCusto").textContent = "-";
+      $("minDetalhe").textContent = "preencha custos, salário, horas e ocupação";
+    }
+    var avE = $("avErro");
+    avE.classList.remove("mostra");
+    var al = $("alertaHoje");
+    al.className = "alerta";
+
+    if(r.cMin<=0 || d.dur<=0){
+      $("preco90").textContent="-"; $("precoExato").textContent="preencha o mês e a duração";
+      $("resLucro").innerHTML=""; $("prova").innerHTML=""; $("faltaBox").textContent="-"; salva(); return;
+    }
+    if(r.preco===null){
+      $("preco90").textContent="-"; $("precoExato").textContent="";
+      $("resLucro").innerHTML="";
+      avE.textContent="Não fecha: maquininha + comissão + margem somam 100% ou mais. Reduza a comissão ou a margem.";
+      avE.classList.add("mostra"); $("prova").innerHTML=""; $("faltaBox").textContent="-"; salva(); return;
+    }
+
+    $("preco90").textContent = fmtBRL.format(r.preco);
+    $("precoExato").textContent = "conta exata: "+fmtBRL.format(r.exato);
+    $("resLucro").innerHTML = "lucro por atendimento<br><b>"+fmtBRL.format(r.lucro)+"</b>";
+
+    var vTaxa = r.preco*d.taxa, vCom = r.preco*d.com;
+    var h = "<tr><td>Preço sugerido</td><td>"+fmtBRL.format(r.preco)+"</td></tr>";
+    h += "<tr><td>(-) Tempo: "+txtNum(d.dur)+" min x "+fmtBRL3.format(r.cMin)+"</td><td>"+fmtBRL.format(r.tempo)+"</td></tr>";
+    h += "<tr><td>(-) Material</td><td>"+fmtBRL.format(d.mat)+"</td></tr>";
+    if(vTaxa>0) h += "<tr><td>(-) Maquininha ("+fmtPct(d.taxa)+")</td><td>"+fmtBRL.format(vTaxa)+"</td></tr>";
+    if(vCom>0) h += "<tr><td>(-) Comissão ou cota ("+fmtPct(d.com)+")</td><td>"+fmtBRL.format(vCom)+"</td></tr>";
+    h += "<tr class='total'><td>= Lucro além de TODOS os custos (e do seu salário)</td><td>"+fmtBRL.format(r.lucro)+"</td></tr>";
+    if(r.minimo!==null) h += "<tr><td>Preço mínimo (sem lucro)</td><td>"+fmtBRL.format(r.minimo)+"</td></tr>";
+    $("prova").innerHTML = h;
+
+    var hoje = num($("hoje"));
+    if(hoje>0){
+      var sobraHoje = hoje*r.k - r.custo;
+      if(r.minimo!==null && hoje<r.minimo){
+        al.className = "alerta ruim mostra";
+        al.innerHTML = "<b>ABAIXO DO SEU CUSTO.</b> O mínimo é "+fmtBRL.format(r.minimo)+". Cobrando "+fmtBRL.format(hoje)+", você perde "+fmtBRL.format(-sobraHoje)+" a cada atendimento.";
+      } else if(hoje<r.preco){
+        al.className = "alerta meio mostra";
+        al.innerHTML = "<b>Abaixo do sugerido.</b> Paga os custos, mas sobra só "+fmtBRL.format(sobraHoje)+" por atendimento (no sugerido: "+fmtBRL.format(r.lucro)+").";
+      } else {
+        al.className = "alerta bom mostra";
+        al.innerHTML = "<b>Ok.</b> Cobrando "+fmtBRL.format(hoje)+", sobram "+fmtBRL.format(sobraHoje)+" por atendimento além de todos os custos.";
+      }
+    }
+
+    $("faltaBox").innerHTML = "Uma falta neste serviço custa <b>"+fmtBRL.format(r.falta)+"</b>: os "+txtNum(d.dur)+
+      " minutos parados (o material você economiza). Isso é "+fmtPct(r.faltaPct)+" do preço. "+
+      "Sinal sugerido: <b>"+fmtPct(r.sinal)+" = "+fmtBRL.format(r.sinalValor)+"</b>"+
+      (r.sinalCobre>r.sinal ? " (o teto de 50%; para cobrir a falta inteira seria "+fmtPct(r.sinalCobre)+")." : ".");
+    salva();
+  }
+
+  function salva(){
+    try{
+      var d = {};
+      CAMPOS.concat(FX).forEach(function(id){ d[id] = $(id).value; });
+      d.fixosExato = $("fixos").dataset.exato || "";
+      localStorage.setItem("mg_beleza", JSON.stringify(d));
+    }catch(e){}
+  }
+  function restaura(){
+    try{
+      var d = JSON.parse(localStorage.getItem("mg_beleza")||"null");
+      if(!d) return false;
+      CAMPOS.concat(FX).forEach(function(id){ if(d[id]!==undefined) $(id).value = d[id]; });
+      if(d.fixosExato) $("fixos").dataset.exato = d.fixosExato;
+      return true;
+    }catch(e){ return false; }
+  }
+  function usaServico(i){
+    var e = EXEMPLOS[i];
+    $("dur").value = String(e[1]);
+    $("mat").value = txtNum(e[2]);
+    $("hoje").value = txtNum(e[3]);
+  }
+  function exemplo(){
+    Object.keys(MES_EXEMPLO).forEach(function(id){ $(id).value = MES_EXEMPLO[id]; });
+    somaFixos();
+    usaServico(0);
+    $("exemplo").value = "0";
+    sincChips();
+  }
+  var GRUPOS = [["chipsOcup","ocup"],["chipsDur","dur"],["chipsCom","com"],["chipsMarg","marg"]];
+  function sincChips(){
+    GRUPOS.forEach(function(g){
+      document.querySelectorAll("#"+g[0]+" button").forEach(function(b){
+        b.classList.toggle("on", b.dataset.v===String(num($(g[1]))));
+      });
+    });
+  }
+
+  EXEMPLOS.forEach(function(e, i){
+    var o = document.createElement("option");
+    o.value = String(i); o.textContent = e[0]+" ("+e[1]+" min)";
+    $("exemplo").appendChild(o);
+  });
+  $("exemplo").addEventListener("change", function(){
+    if(this.value!==""){ usaServico(Number(this.value)); sincChips(); calc(); }
+  });
+  CAMPOS.forEach(function(id){ $(id).addEventListener("input", function(){
+    if(id==="fixos") delete $("fixos").dataset.exato;
+    if(id==="dur" || id==="mat") $("exemplo").value = "";
+    sincChips(); calc();
+  }); });
+  FX.forEach(function(id){ $(id).addEventListener("input", function(){ somaFixos(); calc(); }); });
+  GRUPOS.forEach(function(g){
+    document.querySelectorAll("#"+g[0]+" button").forEach(function(b){
+      b.addEventListener("click", function(){
+        $(g[1]).value = b.dataset.v;
+        if(g[1]==="dur") $("exemplo").value = "";
+        sincChips(); calc();
+      });
+    });
+  });
+  $("btnReset").addEventListener("click", function(){ exemplo(); calc(); });
+
+  if(restaura()){ sincChips(); calc(); }
+  else { exemplo(); calc(); }
+})();
+</script>
+</body>
+</html>
