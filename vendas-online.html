@@ -187,7 +187,7 @@
   </div>
 
   <button type="button" class="reset" id="btnReset">Limpar tudo</button>
-  <p class="nota">Taxas conferidas em agosto/2026 — confirme no painel do seu canal e ajuste no botão "ajustar".<br>
+  <p class="nota">Taxas conferidas em 11/12/2026. Confirme no painel do seu canal e ajuste no botão "ajustar".<br>
   A versão completa (lote, comparador, DRE) está na Calculadora Margem Gorda para Excel.</p>
 </div>
 
@@ -212,15 +212,17 @@
   var INF = Infinity;
   // [nome, comissão, extras, taxa fixa, faixa mín, faixa máx, grupo de faixas]
   var CANAIS = [
-    ["Shopee — até R$ 79,99",            .20, 0,    4,    0,   79.99, "shopee"],
+    ["Shopee — até R$ 79,99",            .20, 0,    4.5,  0,   79.99, "shopee"],
     ["Shopee — R$ 80 a 99,99",           .14, 0,    16,   80,  99.99, "shopee"],
     ["Shopee — R$ 100 a 199,99",         .14, 0,    20,   100, 199.99,"shopee"],
     ["Shopee — R$ 200 ou mais",          .14, 0,    26,   200, INF,   "shopee"],
-    ["Mercado Livre Clássico (até R$ 78,99)", .12, 0, 6.5, 0,  78.99, "mlc"],
-    ["Mercado Livre Clássico (R$ 79 ou mais)",.12, 0, 0,   79, INF,   "mlc"],
-    ["Mercado Livre Premium (até R$ 78,99)",  .17, 0, 6.5, 0,  78.99, "mlp"],
-    ["Mercado Livre Premium (R$ 79 ou mais)", .17, 0, 0,   79, INF,   "mlp"],
-    ["TikTok Shop — até R$ 49,99",       .10, .06,  0,    0,   49.99, "tiktok"],
+    ["Mercado Livre Clássico (até R$ 48,99)",     .12, 0, 7,   0,  48.99, "mlc"],
+    ["Mercado Livre Clássico (R$ 49 a R$ 78,99)", .12, 0, 8.3, 49, 78.99, "mlc"],
+    ["Mercado Livre Clássico (R$ 79 ou mais)",    .12, 0, 0,   79, INF,   "mlc"],
+    ["Mercado Livre Premium (até R$ 48,99)",      .17, 0, 7,   0,  48.99, "mlp"],
+    ["Mercado Livre Premium (R$ 49 a R$ 78,99)",  .17, 0, 8.3, 49, 78.99, "mlp"],
+    ["Mercado Livre Premium (R$ 79 ou mais)",     .17, 0, 0,   79, INF,   "mlp"],
+    ["TikTok Shop — até R$ 49,99",       .10, .06,  4,    0,   49.99, "tiktok"],
     ["TikTok Shop — R$ 50 ou mais",      .06, .06,  6,    50,  INF,   "tiktok"],
     ["Amazon — plano Individual",        .13, 0,    2,    0,   INF,   null],
     ["Amazon — plano Profissional",      .13, 0,    0,    0,   INF,   null],
@@ -228,12 +230,16 @@
     ["Instagram/WhatsApp — crédito à vista", 0, .035, 0,  0,   INF,   null],
     ["Instagram/WhatsApp — link 12x",    0,   .15,  0,    0,   INF,   null],
     ["iFood — Plano Básico",             .12, .032, 0,    0,   INF,   null],
-    ["iFood — Plano Entrega",            .23, .035, 0,    0,   INF,   null],
+    ["iFood — Plano Entrega",            .23, .032, 0,    0,   INF,   null],
     ["Loja própria (gateway)",           0,   .0499,1,    0,   INF,   null],
     ["Kiwify (produto digital)",         .0899,0,   2.49, 0,   INF,   null],
     ["Hotmart (produto digital)",        .099,0,    2.49, 0,   INF,   null],
     ["Canal personalizado",              0,   0,    0,    0,   INF,   null]
   ];
+  // Versao dos dados salvos no celular. A v1 (ago/2026) tinha 21 canais e as taxas antigas:
+  // DE_V1 leva a posicao antiga para a nova (o Mercado Livre ganhou uma faixa).
+  var VERSAO = 2;
+  var DE_V1 = [0,1,2,3,4,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22];
 
   var $ = function(id){ return document.getElementById(id); };
   var fmtBRL = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
@@ -355,7 +361,7 @@
 
   function salva(){
     try{
-      var d={c:sel.value};
+      var d={v:VERSAO, c:sel.value};
       ["custo","emb","frete","cpa","outros","imposto","margem","tCom","tExt","tFix"]
         .forEach(function(id){ d[id]=$(id).value; });
       localStorage.setItem("mg_calc", JSON.stringify(d));
@@ -365,9 +371,15 @@
     try{
       var d=JSON.parse(localStorage.getItem("mg_calc")||"null");
       if(!d) return false;
-      sel.value=d.c||0;
-      ["custo","emb","frete","cpa","outros","imposto","margem","tCom","tExt","tFix"]
-        .forEach(function(id){ if(d[id]!==undefined) $(id).value=d[id]; });
+      var antigo = d.v!==VERSAO;
+      var i = antigo ? DE_V1[+d.c||0] : (+d.c||0);
+      if(!(i>=0 && i<CANAIS.length)) i = 0;
+      sel.value = i;
+      var personalizado = CANAIS[i][0]==="Canal personalizado";
+      var campos = ["custo","emb","frete","cpa","outros","imposto","margem"];
+      if(!antigo || personalizado) campos = campos.concat(["tCom","tExt","tFix"]);
+      campos.forEach(function(id){ if(d[id]!==undefined) $(id).value=d[id]; });
+      if(antigo && !personalizado) carregaCanal();   // dados de ago/2026: taxas novas
       return true;
     }catch(e){ return false; }
   }
