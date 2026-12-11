@@ -93,7 +93,8 @@
     </details>
   </div>
 
-  <p class="nota">Taxas de ago/2026 (iFood Básico 12%+3,2% · Entrega 23%+3,5% · 99Food promo 3,2%).<br>
+  <p class="nota">Taxas conferidas em 11/12/2026: iFood Básico 12% + 3,2% · Entrega 23% + 3,2% · 99Food 8,9% ou 10,9% + 3,2% (números da 99 de fonte não oficial: confira no seu contrato).<br>
+  No 99Food, a margem-alvo dá o mesmo preço do iFood: a comissão menor vira sobra e cobre o custo de entrega da 99, que não é divulgado. Com comissão zero (modelo que exige o mesmo preço do balcão), use o preço do balcão.<br>
   Régua de sanidade: CMV entre 28% e 35% do preço de balcão.<br>
   Ficha técnica completa, combos e engenharia de cardápio: na Planilha da Hamburgueria.<br><br>
   <a class="volta" href="index.html">← todas as calculadoras</a></p>
@@ -108,8 +109,9 @@
     {n:"Balcão / salão",       d:"maquininha média",         tx:2,    mg:65, delivery:false},
     {n:"Delivery próprio",     d:"WhatsApp, entrega repassada", tx:1, mg:55, delivery:true},
     {n:"iFood Básico",         d:"você entrega",             tx:15.2, mg:50, delivery:true},
-    {n:"iFood Entrega",        d:"iFood entrega",            tx:26.5, mg:40, delivery:true},
-    {n:"99Food (promoção)",    d:"comissão zero + 3,2% pgto", tx:3.2, mg:50, delivery:true}
+    {n:"iFood Entrega",        d:"iFood entrega",            tx:26.2, mg:40, delivery:true},
+    {n:"99Food, entrega da 99", d:"8,9% + 3,2% pgto; mesmo preço do iFood Entrega", tx:12.1, mg:54, delivery:true},
+    {n:"99Food, entrega própria", d:"10,9% + 3,2% pgto; mesmo preço do iFood Básico", tx:14.1, mg:51, delivery:true}
   ];
   function num(el){
     var v = String(el.value||"").trim();
