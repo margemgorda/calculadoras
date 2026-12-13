@@ -125,13 +125,13 @@
 
 <div class="wrap">
   <h1>Quanto cobrar por este produto?</h1>
-  <p class="sub">Escolha o canal, digite seus custos e a margem — o preço certo aparece embaixo, na hora.</p>
+  <p class="sub">Escolha o canal, digite seus custos e a margem: o preço certo aparece embaixo, na hora.</p>
 
   <div class="bloco">
     <label for="canal">Onde você vai vender?</label>
     <select id="canal"></select>
     <div class="taxa-chip">
-      <span id="taxaResumo">—</span>
+      <span id="taxaResumo">-</span>
       <button type="button" class="link-btn" id="btnAjustar">ajustar</button>
     </div>
     <details id="detAjuste">
@@ -168,7 +168,7 @@
   <div class="bloco">
     <div class="grid2">
       <div>
-        <label for="imposto">Imposto <small>% — MEI use 0</small></label>
+        <label for="imposto">Imposto <small>% (MEI use 0)</small></label>
         <input id="imposto" type="text" inputmode="decimal" placeholder="0">
       </div>
       <div>
@@ -200,7 +200,7 @@
     <div class="res-linha">
       <div>
         <div class="res-rotulo">Preço sugerido</div>
-        <div class="res-preco" id="preco90">—</div>
+        <div class="res-preco" id="preco90">-</div>
         <div class="res-exato" id="precoExato"></div>
       </div>
       <div class="res-lucro" id="resLucro"></div>
@@ -216,25 +216,25 @@
   var INF = Infinity;
   // [nome, comissão, extras, taxa fixa, faixa mín, faixa máx, grupo de faixas]
   var CANAIS = [
-    ["Shopee — até R$ 79,99",            .20, 0,    4.5,  0,   79.99, "shopee"],
-    ["Shopee — R$ 80 a 99,99",           .14, 0,    16,   80,  99.99, "shopee"],
-    ["Shopee — R$ 100 a 199,99",         .14, 0,    20,   100, 199.99,"shopee"],
-    ["Shopee — R$ 200 ou mais",          .14, 0,    26,   200, INF,   "shopee"],
+    ["Shopee (até R$ 79,99)",            .20, 0,    4.5,  0,   79.99, "shopee"],
+    ["Shopee (R$ 80 a 99,99)",           .14, 0,    16,   80,  99.99, "shopee"],
+    ["Shopee (R$ 100 a 199,99)",         .14, 0,    20,   100, 199.99,"shopee"],
+    ["Shopee (R$ 200 ou mais)",          .14, 0,    26,   200, INF,   "shopee"],
     ["Mercado Livre Clássico (até R$ 48,99)",     .12, 0, 7,   0,  48.99, "mlc"],
     ["Mercado Livre Clássico (R$ 49 a R$ 78,99)", .12, 0, 8.3, 49, 78.99, "mlc"],
     ["Mercado Livre Clássico (R$ 79 ou mais)",    .12, 0, 0,   79, INF,   "mlc"],
     ["Mercado Livre Premium (até R$ 48,99)",      .17, 0, 7,   0,  48.99, "mlp"],
     ["Mercado Livre Premium (R$ 49 a R$ 78,99)",  .17, 0, 8.3, 49, 78.99, "mlp"],
     ["Mercado Livre Premium (R$ 79 ou mais)",     .17, 0, 0,   79, INF,   "mlp"],
-    ["TikTok Shop — até R$ 49,99",       .10, .06,  4,    0,   49.99, "tiktok"],
-    ["TikTok Shop — R$ 50 ou mais",      .06, .06,  6,    50,  INF,   "tiktok"],
-    ["Amazon — plano Individual",        .13, 0,    2,    0,   INF,   null],
-    ["Amazon — plano Profissional",      .13, 0,    0,    0,   INF,   null],
-    ["Instagram/WhatsApp — Pix",         0,   0,    0,    0,   INF,   null],
-    ["Instagram/WhatsApp — crédito à vista", 0, .035, 0,  0,   INF,   null],
-    ["Instagram/WhatsApp — link 12x",    0,   .15,  0,    0,   INF,   null],
-    ["iFood — Plano Básico",             .12, .032, 0,    0,   INF,   null],
-    ["iFood — Plano Entrega",            .23, .032, 0,    0,   INF,   null],
+    ["TikTok Shop (até R$ 49,99)",       .10, .06,  4,    0,   49.99, "tiktok"],
+    ["TikTok Shop (R$ 50 ou mais)",      .06, .06,  6,    50,  INF,   "tiktok"],
+    ["Amazon (plano Individual)",        .13, 0,    2,    0,   INF,   null],
+    ["Amazon (plano Profissional)",      .13, 0,    0,    0,   INF,   null],
+    ["Instagram/WhatsApp (Pix)",         0,   0,    0,    0,   INF,   null],
+    ["Instagram/WhatsApp (crédito à vista)", 0, .035, 0,  0,   INF,   null],
+    ["Instagram/WhatsApp (link 12x)",    0,   .15,  0,    0,   INF,   null],
+    ["iFood (Plano Básico)",             .12, .032, 0,    0,   INF,   null],
+    ["iFood (Plano Entrega)",            .23, .032, 0,    0,   INF,   null],
     ["Loja própria (gateway)",           0,   .0499,1,    0,   INF,   null],
     ["Kiwify (produto digital)",         .0899,0,   2.49, 0,   INF,   null],
     ["Hotmart (produto digital)",        .099,0,    2.49, 0,   INF,   null],
@@ -285,7 +285,8 @@
     var faixa = (c[5]===INF && c[4]===0) ? "" :
       (c[5]===INF ? " · a partir de "+fmtBRL.format(c[4]) :
        " · faixa até "+fmtBRL.format(c[5]));
-    $("taxaResumo").innerHTML = "O canal cobra: <b>"+partes.join(" ")+"</b>"+faixa;
+    var envio = ((c[6]==="mlc"||c[6]==="mlp") && c[4]>=79) ? "<br><small>De R$ 79 para cima, o envio do Mercado Livre é por sua conta. Ponha o custo do envio em “Frete que você paga” (em “Mais custos”).</small>" : "";
+    $("taxaResumo").innerHTML = "O canal cobra: <b>"+partes.join(" ")+"</b>"+faixa+envio;
   }
 
   function faixaCerta(grupo, preco){
@@ -307,11 +308,11 @@
     avF.classList.remove("mostra"); avE.classList.remove("mostra");
 
     if(num($("custo"))<=0){
-      $("preco90").textContent="—"; $("precoExato").textContent="digite o custo do produto";
+      $("preco90").textContent="-"; $("precoExato").textContent="digite o custo do produto";
       $("resLucro").innerHTML=""; $("prova").innerHTML=""; salva(); return;
     }
     if(div<=0){
-      $("preco90").textContent="—"; $("precoExato").textContent="";
+      $("preco90").textContent="-"; $("precoExato").textContent="";
       $("resLucro").innerHTML="";
       avE.textContent="Inviável: comissão + imposto + margem somam 100% ou mais. Reduza a margem ou troque de canal.";
       avE.classList.add("mostra"); $("prova").innerHTML=""; salva(); return;
@@ -356,7 +357,7 @@
         avF.classList.add("mostra");
         $("btnTroca").onclick=function(){ sel.value=alvo; carregaCanal(); };
       }else{
-        avF.textContent="Atenção: o preço caiu fora da faixa deste cenário — confira as taxas da faixa correta.";
+        avF.textContent="Atenção: o preço caiu fora da faixa deste cenário. Confira as taxas da faixa certa.";
         avF.classList.add("mostra");
       }
     }
