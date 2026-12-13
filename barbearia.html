@@ -94,12 +94,12 @@
 
 <div class="wrap">
   <h1>Quanto cobrar pelo seu serviço?</h1>
-  <p class="sub">Configure sua estrutura uma vez (fica salva no celular). Depois é só ajustar o serviço — o preço aparece embaixo, na hora.</p>
+  <p class="sub">Configure sua estrutura uma vez (fica salva no celular). Depois é só ajustar o serviço: o preço aparece embaixo, na hora.</p>
 
   <div class="bloco">
     <div class="bloco-t">1 · Sua estrutura</div>
     <div class="campo-g">
-      <label for="fixos">Custos fixos do mês <small>R$ — aluguel, luz, sistema, MEI e o SEU salário</small></label>
+      <label for="fixos">Custos fixos do mês <small>R$: aluguel, luz, sistema, MEI e o SEU salário</small></label>
       <input id="fixos" type="text" inputmode="decimal" placeholder="7.212">
     </div>
     <details id="detFixos">
@@ -128,7 +128,7 @@
     </div>
     <div class="hora-chip">
       <span>Sua hora de cadeira custa</span>
-      <b id="horaCusto">—</b>
+      <b id="horaCusto">-</b>
     </div>
   </div>
 
@@ -155,7 +155,7 @@
       </div>
     </div>
     <div class="campo-g">
-      <label for="comissao">Comissão do barbeiro <small>% — sozinho use 0</small></label>
+      <label for="comissao">Comissão do barbeiro <small>% (sozinho, use 0)</small></label>
       <input id="comissao" type="text" inputmode="decimal" placeholder="0">
       <div class="chips" id="chipsCom">
         <button type="button" data-c="0" class="on">0%</button>
@@ -165,7 +165,7 @@
       </div>
     </div>
     <div class="campo-g">
-      <label for="margem">Margem além dos custos <small>% — seu salário já está nos fixos</small></label>
+      <label for="margem">Margem além dos custos <small>% (seu salário já está nos fixos)</small></label>
       <input id="margem" type="text" inputmode="decimal" placeholder="15">
       <div class="chips" id="chipsMar">
         <button type="button" data-m="10">10%</button>
@@ -183,7 +183,7 @@
 
   <button type="button" class="reset" id="btnReset">Restaurar exemplo</button>
   <a class="comprar" href="https://pay.kiwify.com.br/oapnG6X?src=site" target="_blank" rel="noopener">Quero a Planilha da Barbearia: combos, clube e meta →</a>
-  <p class="nota">Faixas de mercado 2026: corte interior R$ 25–40 · capital R$ 45–80 · premium R$ 80+.<br>
+  <p class="nota">Faixas de mercado 2026: corte interior R$ 25 a 40 · capital R$ 45 a 80 · premium R$ 80+.<br>
   Combos, clube de assinatura e revenda: na <a href="https://pay.kiwify.com.br/oapnG6X?src=site" target="_blank" rel="noopener">Planilha da Barbearia (Excel)</a>.</p>
 </div>
 
@@ -192,7 +192,7 @@
     <div class="res-linha">
       <div>
         <div class="res-rotulo">Preço sugerido</div>
-        <div class="res-preco" id="preco90">—</div>
+        <div class="res-preco" id="preco90">-</div>
         <div class="res-exato" id="precoExato"></div>
       </div>
       <div class="res-sobra" id="resSobra"></div>
@@ -235,7 +235,7 @@
     var horaMes = horasSem*4.33;
     var vendaveis = horaMes*cadeiras*ocup;
     var hora = vendaveis>0 ? fixos/vendaveis : 0;
-    $("horaCusto").textContent = hora>0 ? fmtBRL.format(hora)+"/h" : "—";
+    $("horaCusto").textContent = hora>0 ? fmtBRL.format(hora)+"/h" : "-";
 
     var dur = num($("dur")), insumos = num($("insumos"));
     var cartao = pctv($("cartao")), com = pctv($("comissao")), marg = pctv($("margem"));
@@ -243,12 +243,12 @@
     avE.classList.remove("mostra");
 
     if(fixos<=0 || vendaveis<=0 || dur<=0){
-      $("preco90").textContent="—"; $("precoExato").textContent="preencha estrutura e duração";
+      $("preco90").textContent="-"; $("precoExato").textContent="preencha estrutura e duração";
       $("resSobra").innerHTML=""; $("prova").innerHTML=""; $("metaBox").innerHTML=""; salva(); return;
     }
     var div = 1-cartao-com-marg;
     if(div<=0){
-      $("preco90").textContent="—"; $("precoExato").textContent="";
+      $("preco90").textContent="-"; $("precoExato").textContent="";
       $("resSobra").innerHTML="";
       avE.textContent="Inviável: maquininha + comissão + margem somam 100% ou mais. Reduza a comissão ou a margem.";
       avE.classList.add("mostra"); $("prova").innerHTML=""; $("metaBox").innerHTML=""; salva(); return;
@@ -284,7 +284,7 @@
         "Vendendo só este serviço a "+fmtBRL.format(p90)+": <b>"+metaMes+
         " atendimentos/mês</b> (~"+metaDia+" por dia útil) pagam a casa E o seu salário. "+
         (cabe ? "Cabem na sua agenda prevista ("+capacidade+")."
-              : "<b>Não cabem</b> na agenda prevista ("+capacidade+") — suba o preço, a ocupação ou corte fixos.");
+              : "<b>Não cabem</b> na agenda prevista ("+capacidade+"). Suba o preço, a ocupação ou corte fixos.");
     } else {
       $("metaBox").innerHTML = "";
     }

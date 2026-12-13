@@ -66,12 +66,12 @@
 
 <div class="wrap">
   <h1>Quanto cobrar pelo seu doce?</h1>
-  <p class="sub">Receita + rendimento + as SUAS horas de trabalho — o preço certo por canal sai na hora. Aqui a sua hora tem preço.</p>
+  <p class="sub">Receita + rendimento + as SUAS horas de trabalho: o preço certo por canal sai na hora. Aqui a sua hora tem preço.</p>
 
   <div class="bloco">
     <div class="grid2 campo-g">
       <div>
-        <label for="insumos">Insumos da receita <small>R$ — com embalagens e gás</small></label>
+        <label for="insumos">Insumos da receita <small>R$ (com embalagens e gás)</small></label>
         <input id="insumos" type="text" inputmode="decimal" placeholder="13,96">
       </div>
       <div>
@@ -99,7 +99,7 @@
       </div>
     </div>
     <div class="custo-chip" id="chipCusto">
-      <span>Custo por venda: <b id="custoVenda">—</b></span>
+      <span>Custo por venda: <b id="custoVenda">-</b></span>
       <span class="mo" id="moLinha"></span>
     </div>
   </div>
@@ -120,7 +120,7 @@
 
   <a class="comprar" href="https://pay.kiwify.com.br/2ajU8Le?src=site" target="_blank" rel="noopener">Quero a Planilha da Confeitaria: fichas, orçamento e sinal →</a>
   <p class="nota">Sua hora: salário desejado ÷ horas produtivas (ex.: 3.000 ÷ 120 h = R$ 25). NUNCA use 0.<br>
-  Faixas 2026: bolo de pote R$ 10–15 · cento de brigadeiro R$ 130–160 · decorado R$ 90–150/kg.<br>
+  Faixas 2026: bolo de pote R$ 10 a 15 · cento de brigadeiro R$ 130 a 160 · decorado R$ 90 a 150/kg.<br>
   Fichas técnicas, orçamento com sinal e ponto de equilíbrio: na <a href="https://pay.kiwify.com.br/2ajU8Le?src=site" target="_blank" rel="noopener">Planilha da Confeitaria</a>.<br><br>
   <a class="volta" href="index.html">← todas as calculadoras</a></p>
 </div>
@@ -131,8 +131,8 @@
   var $ = function(id){ return document.getElementById(id); };
   var fmtBRL = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
   var CANAIS = [
-    {n:"Encomenda direta — Pix", d:"seu melhor canal",            tx:0,    mg:40},
-    {n:"Encomenda — cartão/link",d:"link de pagamento",           tx:4,    mg:40},
+    {n:"Encomenda direta (Pix)", d:"seu melhor canal",            tx:0,    mg:40},
+    {n:"Encomenda (cartão/link)",d:"link de pagamento",           tx:4,    mg:40},
     {n:"Pronta entrega / vitrine",d:"balcão, maquininha",         tx:2,    mg:45},
     {n:"iFood Básico",           d:"você entrega",                tx:15.2, mg:35},
     {n:"iFood Entrega",          d:"iFood entrega",               tx:26.2, mg:30},
@@ -187,9 +187,9 @@
         html += "<tr><td class='canal'>"+c.n+"<small>"+c.d+"</small></td><td class='preco'>"+celula+"</td></tr>";
       });
     } else {
-      $("custoVenda").textContent = "—"; $("moLinha").textContent = "";
+      $("custoVenda").textContent = "-"; $("moLinha").textContent = "";
       CANAIS.forEach(function(c){
-        html += "<tr><td class='canal'>"+c.n+"<small>"+c.d+"</small></td><td class='preco'>—</td></tr>";
+        html += "<tr><td class='canal'>"+c.n+"<small>"+c.d+"</small></td><td class='preco'>-</td></tr>";
       });
     }
     $("tb").innerHTML = html;
