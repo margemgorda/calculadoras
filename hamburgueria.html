@@ -50,6 +50,13 @@
   .comprar{display:block;margin:14px 0 0;padding:14px;border-radius:12px;background:#2B1A10;color:#fff;
     text-align:center;font-weight:800;text-decoration:none;border-bottom:3px solid #E8762D}
   .nota a{color:#B85C1A;font-weight:700}
+  h2.h1b{font-size:1.05rem;font-weight:700;margin:22px 0 2px}
+  .meta{background:#FBEFE3;border:1px solid #E8C9A8;border-radius:10px;padding:12px;margin-top:12px;text-align:center}
+  .meta b{display:block;font-size:1.45rem;font-weight:800;color:#B85C1A;font-variant-numeric:tabular-nums}
+  .meta span{display:block;font-size:.9rem;font-weight:700}
+  .eq-nota{font-size:.85rem;color:#6B5B4E;margin-top:10px}
+  .eq-nota a{color:#B85C1A;font-weight:700}
+  .ponte{font-size:.92rem;margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -61,7 +68,32 @@
 </header>
 
 <div class="wrap">
-  <h1>Quanto cobrar pelo seu lanche?</h1>
+  <h1>Quantos pedidos por mês pagam as suas contas?</h1>
+  <p class="sub">Números de exemplo, os mesmos do post: troque pelos seus e a meta muda na hora.</p>
+
+  <div class="bloco">
+    <div class="campo-g">
+      <label for="eqContas">Contas do mês <small>R$: aluguel, folha, energia, apps, contador e o seu salário</small></label>
+      <input id="eqContas" type="text" inputmode="decimal" placeholder="17.050">
+    </div>
+    <div class="grid2" style="align-items:end">
+      <div>
+        <label for="eqSobra">Sobra média de um pedido <small>R$</small></label>
+        <input id="eqSobra" type="text" inputmode="decimal" placeholder="18">
+      </div>
+      <div>
+        <label for="eqDias">Dias abertos no mês</label>
+        <input id="eqDias" type="text" inputmode="numeric" placeholder="26">
+      </div>
+    </div>
+    <div class="meta"><b id="eqMes">-</b><span id="eqDia"></span></div>
+    <p class="eq-nota">Abaixo disso, o mês fecha no vermelho, mesmo com cada lanche no preço certo. Esse número tem nome: ponto de equilíbrio. Não sabe a sua sobra? <a href="#preco">Logo abaixo</a>, a conta do preço mostra quanto sobra de um lanche em cada canal. Vende em mais de um? Na dúvida, use a menor: a meta sai mais segura.</p>
+  </div>
+
+  <p class="ponte">A Planilha da Hamburgueria faz o preço do seu cardápio inteiro, com ficha técnica, canais e combos, e tem a aba da meta de pedidos do mês. R$&nbsp;47, pagamento único, garantia de 7 dias pela Kiwify.</p>
+  <a class="comprar" href="https://pay.kiwify.com.br/jq5RE6C?src=site" target="_blank" rel="noopener" data-goatcounter-click="comprar-hamburgueria-topo" data-goatcounter-title="Botão Comprar: hamburgueria, topo">Quero a Planilha da Hamburgueria por R$&nbsp;47 →</a>
+
+  <h2 class="h1b" id="preco">Quanto cobrar pelo seu lanche?</h2>
   <p class="sub">Digite o custo do lanche: os preços certos aparecem por canal, na hora. Cada canal tem seu preço: é assim que se lucra no delivery.</p>
 
   <div class="bloco">
@@ -97,7 +129,7 @@
   </div>
 
   <div class="oferta" style="border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:12px 14px;margin:16px 0 8px;font-size:.92rem;line-height:1.45"><strong>Planilha da Hamburgueria (Excel): R$ 47, pagamento único</strong><ul style="margin:8px 0 8px 18px;padding:0"><li>Ficha técnica de cada lanche, com o custo por porção de cada insumo.</li><li>O preço de cada lanche no balcão, no iFood e no 99Food, com as taxas numa aba que você edita.</li><li>Combos com o preço certo e a conta de qual lanche dá mais lucro no mês.</li><li>Quantos pedidos por mês pagam a casa e quanto a mais você precisa vender para dar um desconto.</li><li>Vem com manual em PDF.</li><li>Quem comprar agora recebe a edição 2027 sem pagar nada, na mesma área de membros.</li></ul><div style="font-size:.85rem;opacity:.85">Acesso na área de membros da Kiwify assim que o pagamento é aprovado (no boleto, a confirmação leva até 2 dias úteis).<br>Garantia de 7 dias: se pedir o reembolso em até 7 dias da compra, pela Kiwify, você recebe o dinheiro de volta.</div></div>
-  <a class="comprar" href="https://pay.kiwify.com.br/jq5RE6C?src=site" target="_blank" rel="noopener" data-goatcounter-click="comprar-hamburgueria" data-goatcounter-title="Botão Comprar: hamburgueria">Quero a Planilha da Hamburgueria por R$ 47 →</a>
+  <a class="comprar" href="https://pay.kiwify.com.br/jq5RE6C?src=site" target="_blank" rel="noopener" data-goatcounter-click="comprar-hamburgueria" data-goatcounter-title="Botão Comprar: hamburgueria">Quero a Planilha da Hamburgueria por R$&nbsp;47 →</a>
   <p class="nota">Taxas conferidas em 11/12/2026: iFood Básico 12% + 3,2% · Entrega 23% + 3,2% · 99Food 8,9% ou 10,9% + 3,2% (números da 99 de fonte não oficial: confira no seu contrato).<br>
   No 99Food, a margem-alvo dá o mesmo preço do iFood: a comissão menor vira sobra e cobre o custo de entrega da 99, que não é divulgado. Com comissão zero (modelo que exige o mesmo preço do balcão), use o preço do balcão.<br>
   Régua de sanidade: CMV entre 28% e 35% do preço de balcão.<br>
@@ -181,6 +213,42 @@
   if(!ok){ $("cmv").value="12,55"; $("embB").value="0,45"; $("embD").value="1,50"; }
   ["cmv","embB","embD"].forEach(function(id){ $(id).addEventListener("input", calc); });
   calc();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat("pt-BR",{maximumFractionDigits:0});
+  function num(el){
+    var v = String(el.value||"").trim();
+    if(!v) return 0;
+    if(v.indexOf(",")>-1){ v = v.replace(/\./g,"").replace(",","."); }
+    else if(/^\d{1,3}(\.\d{3})+$/.test(v)){ v = v.replace(/\./g,""); }
+    var n = parseFloat(v);
+    return isFinite(n) ? n : 0;
+  }
+  function acima(x){ return Math.ceil(x - 1e-9); }
+  function calcEq(){
+    var contas = num($("eqContas")), sobra = num($("eqSobra")), dias = Math.round(num($("eqDias")));
+    if(contas>0 && sobra>0){
+      var mes = acima(contas/sobra);
+      $("eqMes").textContent = fmt.format(mes) + (mes===1 ? " pedido no mês" : " pedidos no mês");
+      $("eqDia").textContent = dias>0 ? fmt.format(acima(mes/dias)) + " por dia, em " + fmt.format(dias) + " dias abertos" : "ponha os dias abertos no mês";
+    } else {
+      $("eqMes").textContent = "-";
+      $("eqDia").textContent = "ponha as contas do mês e a sobra de um pedido";
+    }
+    try{ localStorage.setItem("mg_hamb_eq", JSON.stringify({c:$("eqContas").value, s:$("eqSobra").value, d:$("eqDias").value})); }catch(e){}
+  }
+  var ok = false;
+  try{
+    var g = JSON.parse(localStorage.getItem("mg_hamb_eq")||"null");
+    if(g){ $("eqContas").value=g.c; $("eqSobra").value=g.s; $("eqDias").value=g.d; ok = true; }
+  }catch(e){}
+  if(!ok){ $("eqContas").value="17.050"; $("eqSobra").value="18"; $("eqDias").value="26"; }
+  ["eqContas","eqSobra","eqDias"].forEach(function(id){ $(id).addEventListener("input", calcEq); });
+  calcEq();
 })();
 </script>
 <script data-goatcounter="https://margemgorda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
