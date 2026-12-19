@@ -251,6 +251,38 @@
   calcEq();
 })();
 </script>
+<script>
+(function(){
+  "use strict";
+  /* Teste A (19/12/2026): conta só o nome do evento. O número que a pessoa digita fica no celular dela. */
+  function conta(nome){
+    var n = 0;
+    (function tenta(){
+      try{
+        if(window.goatcounter && window.goatcounter.count){
+          window.goatcounter.count({path: nome, title: nome, event: true});
+        } else if(n++ < 20){ setTimeout(tenta, 500); }
+      }catch(e){}
+    })();
+  }
+  function umaVez(ids, nome){
+    var feito = false;
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){ el.addEventListener("input", function(){ if(!feito){ feito = true; conta(nome); } }); }
+    });
+  }
+  umaVez(["eqContas","eqSobra","eqDias"], "usou-conta-topo");
+  umaVez(["cmv","embB","embD"], "usou-conta-preco");
+  var botao = document.querySelector('a[data-goatcounter-click="comprar-hamburgueria-topo"]');
+  if(botao && "IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); conta("viu-preco-topo"); } });
+    }, {threshold: 0.6});
+    io.observe(botao);
+  }
+})();
+</script>
 <script data-goatcounter="https://margemgorda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="mg-origem.js" defer></script>
 </body>
