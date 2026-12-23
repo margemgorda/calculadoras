@@ -50,7 +50,12 @@
   .comprar{display:block;margin:14px 0 0;padding:14px;border-radius:12px;background:#2B1A10;color:#fff;
     text-align:center;font-weight:800;text-decoration:none;border-bottom:3px solid #E8762D}
   .nota a{color:#B85C1A;font-weight:700}
-  h2.h1b{font-size:1.05rem;font-weight:700;margin:22px 0 2px}
+  .h1b{font-size:1.05rem;font-weight:700;margin:22px 0 2px}
+  .secao{font-size:1.1rem;font-weight:800;margin:26px 0 0;padding-top:18px;border-top:2px solid #E2D6CB}
+  .print{margin:4px -14px 12px}
+  .print img{display:block;width:100%;height:auto;background:#fff;border-top:1px solid #E2D6CB;border-bottom:1px solid #E2D6CB}
+  .print figcaption{color:#6B5B4E;font-size:.75rem;padding:5px 14px 0}
+  .google{color:#6B5B4E;font-size:.82rem;margin:8px 0 0}
   .meta{background:#FBEFE3;border:1px solid #E8C9A8;border-radius:10px;padding:12px;margin-top:12px;text-align:center}
   .meta b{display:block;font-size:1.45rem;font-weight:800;color:#B85C1A;font-variant-numeric:tabular-nums}
   .meta span{display:block;font-size:.9rem;font-weight:700}
@@ -68,7 +73,24 @@
 </header>
 
 <div class="wrap">
-  <h1>Quantos pedidos por mês pagam as suas contas?</h1>
+  <h1>Planilha da Hamburgueria, com ficha técnica: R$ 47</h1>
+  <p class="sub">Faz o preço de cada lanche no balcão, no iFood e no 99Food, com combos e a meta de pedidos do mês.</p>
+
+  <figure class="print">
+    <img src="print-cardapio.png" width="1080" height="223" alt="Aba CARDAPIO da Planilha da Hamburgueria aberta no Excel, com as colunas Produto, CMV (ficha), Balcão e iFood Entrega e dois lanches de exemplo: X-Salada Clássico e X-Bacon.">
+    <figcaption>Tela real da planilha, com números de exemplo.</figcaption>
+  </figure>
+
+  <p class="ponte">R$ 47 à vista, sem mensalidade. No cartão, também dá para parcelar, com juros. Garantia de 7 dias pela Kiwify.</p>
+  <p class="google">Feita para Excel. Também abre no Google Sheets (Planilhas Google), no computador. Lá, digite só nas células amarelas: as outras não ficam travadas. O balão de ajuda não aparece: siga o manual em PDF.</p>
+  <a class="comprar" href="https://pay.kiwify.com.br/jq5RE6C?src=site" target="_blank" rel="noopener" data-goatcounter-click="comprar-hamburgueria-topo" data-goatcounter-title="Botão Comprar: hamburgueria, topo">Quero a Planilha da Hamburgueria por R$&nbsp;47 →</a>
+
+
+  <div class="oferta" style="border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:12px 14px;margin:16px 0 8px;font-size:.92rem;line-height:1.45"><strong>Planilha da Hamburgueria: R$ 47</strong><ul style="margin:8px 0 8px 18px;padding:0"><li>Ficha técnica de cada lanche, com o custo por porção de cada insumo.</li><li>O preço de cada lanche no balcão, no iFood e no 99Food, com as taxas numa aba que você edita.</li><li>Combos com o preço certo e a conta de qual lanche dá mais lucro no mês.</li><li>Quantos pedidos por mês pagam a casa e quanto a mais você precisa vender para dar um desconto.</li><li>Vem com manual em PDF.</li><li>Quem comprar agora recebe a edição 2027 sem pagar nada, na mesma área de membros.</li></ul><div style="font-size:.85rem;opacity:.85">Acesso na área de membros da Kiwify assim que o pagamento é aprovado (no boleto, a confirmação leva até 2 dias úteis).<br>Garantia de 7 dias: se pedir o reembolso em até 7 dias da compra, pela Kiwify, você recebe o dinheiro de volta.</div></div>
+
+  <h2 class="secao" id="conta-gratis">Antes de comprar, use as calculadoras grátis com os seus números.</h2>
+
+  <h3 class="h1b">Quantos pedidos por mês pagam as suas contas?</h3>
   <p class="sub">Números de exemplo, os mesmos do post: troque pelos seus e a meta muda na hora.</p>
 
   <div class="bloco">
@@ -90,10 +112,7 @@
     <p class="eq-nota">Abaixo disso, o mês fecha no vermelho, mesmo com cada lanche no preço certo. Esse número tem nome: ponto de equilíbrio. Não sabe a sua sobra? <a href="#preco">Logo abaixo</a>, a conta do preço mostra quanto sobra de um lanche em cada canal. Vende em mais de um? Na dúvida, use a menor: a meta sai mais segura.</p>
   </div>
 
-  <p class="ponte">A Planilha da Hamburgueria faz o preço do seu cardápio inteiro, com ficha técnica, canais e combos, e tem a aba da meta de pedidos do mês. R$&nbsp;47, pagamento único, garantia de 7 dias pela Kiwify.</p>
-  <a class="comprar" href="https://pay.kiwify.com.br/jq5RE6C?src=site" target="_blank" rel="noopener" data-goatcounter-click="comprar-hamburgueria-topo" data-goatcounter-title="Botão Comprar: hamburgueria, topo">Quero a Planilha da Hamburgueria por R$&nbsp;47 →</a>
-
-  <h2 class="h1b" id="preco">Quanto cobrar pelo seu lanche?</h2>
+  <h3 class="h1b" id="preco">Quanto cobrar pelo seu lanche?</h3>
   <p class="sub">Digite o custo do lanche: os preços certos aparecem por canal, na hora. Cada canal tem seu preço: é assim que se lucra no delivery.</p>
 
   <div class="bloco">
@@ -128,7 +147,6 @@
     </details>
   </div>
 
-  <div class="oferta" style="border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:12px 14px;margin:16px 0 8px;font-size:.92rem;line-height:1.45"><strong>Planilha da Hamburgueria (Excel): R$ 47, pagamento único</strong><ul style="margin:8px 0 8px 18px;padding:0"><li>Ficha técnica de cada lanche, com o custo por porção de cada insumo.</li><li>O preço de cada lanche no balcão, no iFood e no 99Food, com as taxas numa aba que você edita.</li><li>Combos com o preço certo e a conta de qual lanche dá mais lucro no mês.</li><li>Quantos pedidos por mês pagam a casa e quanto a mais você precisa vender para dar um desconto.</li><li>Vem com manual em PDF.</li><li>Quem comprar agora recebe a edição 2027 sem pagar nada, na mesma área de membros.</li></ul><div style="font-size:.85rem;opacity:.85">Acesso na área de membros da Kiwify assim que o pagamento é aprovado (no boleto, a confirmação leva até 2 dias úteis).<br>Garantia de 7 dias: se pedir o reembolso em até 7 dias da compra, pela Kiwify, você recebe o dinheiro de volta.</div></div>
   <a class="comprar" href="https://pay.kiwify.com.br/jq5RE6C?src=site" target="_blank" rel="noopener" data-goatcounter-click="comprar-hamburgueria" data-goatcounter-title="Botão Comprar: hamburgueria">Quero a Planilha da Hamburgueria por R$&nbsp;47 →</a>
   <p class="nota">Taxas conferidas em 11/12/2026: iFood Básico 12% + 3,2% · Entrega 23% + 3,2% · 99Food 8,9% ou 10,9% + 3,2% (números da 99 de fonte não oficial: confira no seu contrato).<br>
   No 99Food, a margem-alvo dá o mesmo preço do iFood: a comissão menor vira sobra e cobre o custo de entrega da 99, que não é divulgado. Com comissão zero (modelo que exige o mesmo preço do balcão), use o preço do balcão.<br>
@@ -280,6 +298,14 @@
       es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); conta("viu-preco-topo"); } });
     }, {threshold: 0.6});
     io.observe(botao);
+  }
+  /* Caminho (b) (23/12/2026): conta quem desce até o título da conta grátis. */
+  var titulo = document.getElementById("conta-gratis");
+  if(titulo && "IntersectionObserver" in window){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ io2.disconnect(); conta("viu-conta-gratis"); } });
+    }, {threshold: 0.6});
+    io2.observe(titulo);
   }
 })();
 </script>
