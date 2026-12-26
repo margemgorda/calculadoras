@@ -35,6 +35,7 @@
       try {
         var u = new URL(links[i].href);
         u.searchParams.set('src', origem);
+        u.searchParams.set('split', '1');
         links[i].href = u.toString();
       } catch (e) {}
     }

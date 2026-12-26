@@ -3,19 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora da Confeitaria</title>
+<title>Calculadora grátis da Confeitaria | Margem Gorda</title>
+<meta name="description" content="Quanto cobrar pelo bolo e pelo doce, com a sua hora no preço, em cada canal. Grátis, no celular, sem cadastro.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora grátis da Confeitaria | Margem Gorda">
+<meta property="og:description" content="Quanto cobrar pelo bolo e pelo doce, com a sua hora no preço, em cada canal. Grátis, no celular, sem cadastro.">
+<meta property="og:image" content="https://margemgorda.github.io/calculadoras/capa-confeitaria.png">
 <style>
   *{box-sizing:border-box;margin:0}
   body{background:#FAF5F8;color:#332028;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
     font-size:16px;line-height:1.45;padding-bottom:30px}
   .wrap{max-width:440px;margin:0 auto;padding:0 14px}
-  header{background:#4A1E33;color:#fff;padding:18px 0 16px;border-bottom:3px solid #D4547F}
-  header .wrap{display:flex;align-items:baseline;justify-content:space-between}
-  .logo{font-weight:800;font-size:1.02rem}
+  header{background:#4A1E33;color:#fff;padding:16px 0 14px;border-bottom:3px solid #D4547F}
+  .logo{font-weight:800;font-size:1rem;white-space:nowrap}
   .logo em{font-style:normal;color:#D4547F}
-  .edicao{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
-  h1{font-size:1.05rem;font-weight:700;margin:18px 0 2px}
-  .sub{color:#7A5A6B;font-size:.85rem;margin-bottom:14px}
+  .logo span{font-weight:600;opacity:.75;font-size:.8rem;letter-spacing:.06em;margin-left:6px}
+  .aviso-video{display:none;margin:16px 0 0;background:#FBEFF4;border:1px solid #E5B8CB;border-radius:10px;
+    padding:9px 12px;font-size:.85rem;color:#A83A63;font-weight:700}
+  .modo-video .aviso-video{display:block}
+  h1{font-size:1.2rem;font-weight:800;line-height:1.25;margin:16px 0 6px}
+  .sub{color:#7A5A6B;font-size:.9rem;margin-bottom:12px}
+  .selos{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+  .selos li{font-size:.78rem;font-weight:700;color:#4A1E33;background:#fff;border:1px solid #E8D5DF;
+    border-radius:999px;padding:5px 10px}
+  .selos a{color:#A83A63;text-decoration:none}
   .bloco{background:#fff;border:1px solid #E8D5DF;border-radius:14px;padding:16px;margin-bottom:12px}
   label{display:block;font-weight:700;font-size:.85rem;margin-bottom:6px}
   label small{font-weight:500;color:#7A5A6B}
@@ -33,6 +44,8 @@
     padding:11px 12px;margin-top:12px;font-size:.85rem}
   .custo-chip b{font-variant-numeric:tabular-nums;color:#A83A63}
   .custo-chip .mo{display:block;font-size:.75rem;color:#7A5A6B;margin-top:2px}
+  .nota-video{display:none;font-size:.8rem;color:#7A5A6B;margin-top:10px}
+  .modo-video .nota-video{display:block}
   table.canais{width:100%;border-collapse:collapse;font-size:.9rem}
   .canais th{background:#632A46;color:#fff;text-align:left;padding:9px 10px;font-size:.78rem;
     letter-spacing:.04em;text-transform:uppercase}
@@ -42,36 +55,73 @@
     font-variant-numeric:tabular-nums;white-space:nowrap}
   .canais .sobra{display:block;font-weight:500;font-size:.72rem;color:#0B7D57}
   .canais .canal small{display:block;color:#7A5A6B;font-weight:500;font-size:.72rem}
-  details{margin-top:10px}
-  summary{cursor:pointer;font-weight:700;font-size:.85rem;color:#A83A63;list-style:none;padding:6px 0}
+  details{padding:4px 12px 10px}
+  summary{cursor:pointer;font-weight:700;font-size:.82rem;color:#A83A63;list-style:none;padding:6px 0}
   summary::before{content:"+ ";font-weight:800}
   details[open] summary::before{content:"− "}
   .mtab{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
   .mtab td{padding:6px 4px;border-bottom:1px solid #E8D5DF}
   .mtab input{padding:8px;font-size:.95rem}
-  .nota{color:#9C7A8B;font-size:.75rem;margin:14px 0 20px;text-align:center}
-  a.volta{color:#A83A63;font-weight:700;font-size:.85rem;text-decoration:none}
-  .comprar{display:block;margin:14px 0 0;padding:14px;border-radius:12px;background:#4A1E33;color:#fff;
-    text-align:center;font-weight:800;text-decoration:none;border-bottom:3px solid #D4547F}
+
+  /* A oferta: mesma paleta da página, nada de borda cinza solta */
+  .ponte{font-size:.95rem;font-weight:700;margin:18px 0 8px}
+  .oferta{background:#fff;border:2px solid #D4547F;border-radius:16px;overflow:hidden;margin-bottom:12px}
+  .oferta-topo{background:#4A1E33;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}
+  .oferta-topo .thumb{width:108px;height:auto;border-radius:8px;border:1px solid #D4547F;flex:none}
+  .garantia-linha{font-size:.88rem;font-weight:700;color:#0B7D57;background:#EEF8F3;border:1px solid #BFE3D2;border-radius:10px;padding:9px 11px;margin:0 0 12px}
+  .oferta-topo .rot{font-size:.7rem;font-weight:800;letter-spacing:.1em;color:#F2A9C2;text-transform:uppercase}
+  .oferta-topo h2{font-size:1.15rem;font-weight:800;margin:2px 0 2px}
+  .oferta-topo .preco{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+  .oferta-topo .preco small{font-size:.8rem;font-weight:600;opacity:.85;margin-left:4px}
+  .oferta-corpo{padding:14px 16px 16px}
+  .oferta h3{font-size:.85rem;font-weight:800;margin:16px 0 8px;color:#4A1E33}
+  .itens{list-style:none;padding:0;margin:0 0 12px}
+  .itens li{position:relative;padding-left:18px;margin-bottom:7px;font-size:.9rem}
+  .itens li::before{content:"";position:absolute;left:2px;top:.5em;width:8px;height:8px;border-radius:2px;background:#D4547F}
+  .print{margin:0 -16px 12px;border-top:1px solid #E8D5DF;border-bottom:1px solid #E8D5DF;background:#fff}
+  .print .rolo{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .print img{display:block;height:120px;width:auto;max-width:none}
+  .print figcaption{color:#7A5A6B;font-size:.75rem;padding:6px 16px}
+  .fatos{margin:0 0 14px;padding:0}
+  .fatos div{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:8px 0;border-top:1px solid #F0E3EA;font-size:.85rem}
+  .fatos dt{font-weight:800;color:#4A1E33}
+  .fatos dd{margin:0;color:#332028}
+  .comprar{display:block;margin:4px 0 0;padding:15px 12px;border-radius:12px;background:#4A1E33;color:#fff;
+    text-align:center;font-weight:800;font-size:1.05rem;text-decoration:none;border-bottom:3px solid #D4547F;white-space:nowrap}
+  @media (max-width:340px){.comprar{white-space:normal}}
+  .depois{font-size:.75rem;color:#7A5A6B;text-align:center;margin-top:8px}
+  .quem{display:block}
+  .quem h3{font-size:.9rem;font-weight:800;margin-bottom:4px}
+  .quem p{font-size:.85rem;margin-bottom:10px}
+  .quem a{color:#A83A63;font-weight:700}
+  .nota{color:#9C7A8B;font-size:.75rem;margin:14px 0 14px;text-align:center}
   .nota a{color:#A83A63;font-weight:700}
+  a.volta{color:#A83A63;font-weight:700;font-size:.85rem;text-decoration:none}
+  footer{color:#9C7A8B;font-size:.72rem;text-align:center;padding:4px 14px 0}
+  footer a{color:#A83A63}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="logo">MARGEM <em>GORDA</em> · CONFEITARIA</div>
-    <div class="edicao">Taxas de dez/2026</div>
+    <div class="logo">MARGEM <em>GORDA</em><span>CONFEITARIA</span></div>
   </div>
 </header>
 
 <div class="wrap">
-  <h1>Quanto cobrar pelo seu doce?</h1>
-  <p class="sub">Receita + rendimento + as SUAS horas de trabalho: o preço certo por canal sai na hora. Aqui a sua hora tem preço.</p>
+  <p class="aviso-video">No exemplo do vídeo, o mínimo do bolo decorado é R$ 247,90. Com 40% do preço para as contas e o lucro, a conta abaixo dá R$ 280,90 no Pix. Troque pelos seus números.</p>
+  <h1>Quanto cobrar pelo seu bolo ou doce, com a sua hora no preço?</h1>
+  <p class="sub">Calculadora grátis, sem cadastro: ponha os seus números e veja o preço em cada canal e quanto sobra.</p>
+  <ul class="selos">
+    <li>Grátis, no celular</li>
+    <li><a href="#planilha">Planilha completa: R$ 37</a></li>
+    <li>Garantia de 7 dias pela Kiwify</li>
+  </ul>
 
   <div class="bloco">
     <div class="grid2 campo-g">
       <div>
-        <label for="insumos">Insumos da receita <small>R$ (com embalagens e gás)</small></label>
+        <label for="insumos">Ingredientes <small>R$, com embalagem e gás</small></label>
         <input id="insumos" type="text" inputmode="decimal" placeholder="13,96">
       </div>
       <div>
@@ -85,12 +135,12 @@
         <input id="horas" type="text" inputmode="decimal" placeholder="0,5">
       </div>
       <div>
-        <label for="valorHora">Valor da SUA hora <small>R$</small></label>
+        <label for="valorHora">Valor da sua hora <small>R$</small></label>
         <input id="valorHora" type="text" inputmode="decimal" placeholder="25">
       </div>
     </div>
     <div class="campo-g">
-      <label for="unVenda">Unidades por venda <small>cento = 100 · pote/bolo = 1</small></label>
+      <label for="unVenda">Unidades por venda <small>cento = 100 · bolo ou pote = 1</small></label>
       <input id="unVenda" type="text" inputmode="decimal" placeholder="100">
       <div class="chips" id="chipsUn">
         <button type="button" data-u="1">1 un</button>
@@ -102,6 +152,7 @@
       <span>Custo por venda: <b id="custoVenda">-</b></span>
       <span class="mo" id="moLinha"></span>
     </div>
+    <p class="nota-video">No exemplo do vídeo: bolo de 2 kg, R$ 55,70 de ingredientes e 4,5 horas (2,5 do bolo + 2 da decoração) a R$ 25. O mínimo para sobrar o mesmo que no liso é R$ 247,90; com 40% do preço para as contas e o lucro, R$ 280,90 no Pix.</p>
   </div>
 
   <div class="bloco" style="padding:0;overflow:hidden">
@@ -109,28 +160,67 @@
       <thead><tr><th>Canal</th><th style="text-align:right">Preço sugerido</th></tr></thead>
       <tbody id="tb"></tbody>
     </table>
-  </div>
-
-  <div class="bloco">
     <details>
       <summary>Ajustar taxas e margens por canal</summary>
       <table class="mtab" id="mtab"></table>
     </details>
   </div>
 
-  <div class="oferta" style="border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:12px 14px;margin:16px 0 8px;font-size:.92rem;line-height:1.45"><strong>Planilha da Confeitaria (Excel): R$ 37, pagamento único</strong><ul style="margin:8px 0 8px 18px;padding:0"><li>Ficha técnica de cada receita, com a sua hora de trabalho no custo.</li><li>O preço de cada doce por canal, com as taxas numa aba que você edita.</li><li>Orçamento de encomenda com o sinal, pronto para mandar no WhatsApp.</li><li>Quantas vendas por mês pagam as contas e quanto custa um desconto.</li><li>Vem com manual em PDF.</li></ul><div style="font-size:.85rem;opacity:.85">Acesso na área de membros da Kiwify assim que o pagamento é aprovado (no boleto, a confirmação leva até 2 dias úteis).<br>Garantia de 7 dias: se pedir o reembolso em até 7 dias da compra, pela Kiwify, você recebe o dinheiro de volta.</div></div>
-  <a class="comprar" href="https://pay.kiwify.com.br/2ajU8Le?src=site" target="_blank" rel="noopener" data-goatcounter-click="comprar-confeitaria" data-goatcounter-title="Botão Comprar: confeitaria">Quero a Planilha da Confeitaria por R$ 37 →</a>
-  <p class="nota">Sua hora: salário desejado ÷ horas produtivas (ex.: 3.000 ÷ 120 h = R$ 25). NUNCA use 0.<br>
-  Faixas 2026: bolo de pote R$ 10 a 15 · cento de brigadeiro R$ 130 a 160 · decorado R$ 90 a 150/kg.<br>
-  Fichas técnicas, orçamento com sinal e ponto de equilíbrio: na <a href="https://pay.kiwify.com.br/2ajU8Le?src=site" target="_blank" rel="noopener" data-goatcounter-click="comprar-confeitaria-nota">Planilha da Confeitaria</a>.<br><br>
+  <p class="ponte">Isso foi uma receita. Na planilha, você monta o seu cardápio, com o orçamento e o sinal.</p>
+
+  <section class="oferta" id="planilha">
+    <div class="oferta-topo">
+      <img class="thumb" src="capa-confeitaria.png" width="720" height="600" alt="Capa da Planilha da Confeitaria da Margem Gorda: a planilha aberta num notebook e o manual em PDF. É a mesma imagem da página de pagamento.">
+      <div>
+        <div class="rot">A planilha completa</div>
+        <h2>Planilha da Confeitaria + manual</h2>
+        <div class="preco">R$ 37<small>pagamento único</small></div>
+      </div>
+    </div>
+    <div class="oferta-corpo">
+      <p class="garantia-linha">Garantia de 7 dias, contados da compra: se não servir, peça o reembolso pela própria Kiwify e receba o dinheiro de volta.</p>
+      <a class="comprar" href="https://pay.kiwify.com.br/2ajU8Le?src=site&amp;split=1" target="_blank" rel="noopener" data-goatcounter-click="comprar-confeitaria" data-goatcounter-title="Botão Comprar: confeitaria">Quero a planilha por R$ 37</a>
+      <p class="depois">R$ 37 no Pix, no boleto ou em 1x no cartão (parcelado, tem os juros da Kiwify). O pagamento é feito na página da Kiwify, com esta mesma imagem.</p>
+      <h3>O que você recebe</h3>
+      <ul class="itens">
+        <li>Planilha de Excel com 8 abas: ingredientes, receitas, cardápio com a sua hora, canais, orçamento com sinal, ponto de equilíbrio, descontos e MEI 2027.</li>
+        <li>Manual em PDF, com 19 páginas: a conta da sua hora, preço por quilo, cento e pote, revenda e iFood.</li>
+        <li>Calculadora de celular, para a conta rápida sem computador.</li>
+        <li>As taxas do iFood, da maquininha e do link numa aba que você muda.</li>
+      </ul>
+      <figure class="print">
+        <div class="rolo"><img src="print-cardapio-confeitaria.png" width="2110" height="284" alt="Tela real da aba Cardápio da planilha, com 3 receitas de exemplo: brigadeiro tradicional, bolo de pote de chocolate e bolo recheado de 2 kg, que sai a R$ 197,90 na encomenda no Pix."></div>
+        <figcaption>Tela real da aba Cardápio, com os números de exemplo que vêm na planilha. Arraste para o lado: o bolo recheado de 2 kg sai a R$ 197,90 no Pix.</figcaption>
+      </figure>
+      <dl class="fatos">
+        <div><dt>Entrega</dt><dd>Acesso na área de membros da Kiwify assim que o pagamento é aprovado (no boleto, até 2 dias úteis).</dd></div>
+        <div><dt>Onde usa</dt><dd>A planilha é de Excel, no computador. No celular, use a calculadora de celular que vem junto.</dd></div>
+      </dl>
+      <a class="comprar" href="https://pay.kiwify.com.br/2ajU8Le?src=site&amp;split=1" target="_blank" rel="noopener" data-goatcounter-click="comprar-confeitaria-fim" data-goatcounter-title="Botão Comprar: confeitaria, fim da oferta">Quero a planilha por R$ 37</a>
+    </div>
+  </section>
+
+  <section class="bloco quem">
+    <h3>Quem faz</h3>
+    <p>A Margem Gorda é feita por Warner Martin, formado em Gestão Empresarial e cursando pós-graduação em Ciências de Dados e Inteligência Artificial. Na página de pagamento da Kiwify, aparece o nome completo dele: Warner Wladir Martin.</p>
+    <h3>Fale com a gente</h3>
+    <p>Dúvida antes de comprar? Escreva para <a href="mailto:contato.margemgorda@gmail.com">contato.margemgorda@gmail.com</a>. No Instagram: <a href="https://www.instagram.com/margemgorda/" target="_blank" rel="noopener">@margemgorda</a>.</p>
+  </section>
+
+  <p class="nota">Sua hora: o salário que você quer ÷ as horas de trabalho no mês (ex.: 3.000 ÷ 120 h = R$ 25). Não deixe em zero.<br>
+  Faixas de 2026: bolo de pote R$ 10 a 15 · cento de brigadeiro R$ 130 a 160 · decorado R$ 90 a 150/kg.<br>
+  Fichas técnicas, orçamento com sinal e ponto de equilíbrio: na <a href="https://pay.kiwify.com.br/2ajU8Le?src=site&amp;split=1" target="_blank" rel="noopener" data-goatcounter-click="comprar-confeitaria-nota">Planilha da Confeitaria</a>.<br><br>
   <a class="volta" href="index.html">← todas as calculadoras</a></p>
 </div>
+<footer>Margem Gorda · <a href="mailto:contato.margemgorda@gmail.com">contato.margemgorda@gmail.com</a> · taxas conferidas em 11/12/2026</footer>
 
 <script>
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
   var fmtBRL = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+  /* Modo do anúncio: quem chega com campaign=conf1 e ainda não digitou nada nesta página vê o bolo do vídeo na conta e os 2 avisos. */
+  var modoVideo = /[?&]campaign=conf1(&|$)/.test(location.search);
   var CANAIS = [
     {n:"Encomenda direta (Pix)", d:"seu melhor canal",            tx:0,    mg:40},
     {n:"Encomenda (cartão/link)",d:"link de pagamento",           tx:4,    mg:40},
@@ -173,8 +263,8 @@
       var custoUn = (ins+mo)/rende;
       var custoVenda = custoUn*unV;
       $("custoVenda").textContent = fmtBRL.format(custoVenda);
-      $("moLinha").textContent = "sendo "+fmtBRL.format(mo/rende*unV)+" da SUA mão de obra ("+
-        fmtBRL.format(custoUn)+"/unidade)";
+      $("moLinha").textContent = "sendo "+fmtBRL.format(mo/rende*unV)+" da sua mão de obra ("+
+        fmtBRL.format(custoUn)+" por unidade)";
       CANAIS.forEach(function(c,i){
         var tx = num($("tx"+i))/100, mg = num($("mg"+i))/100;
         var div = 1-tx-mg;
@@ -194,21 +284,30 @@
       });
     }
     $("tb").innerHTML = html;
-    try{
+    if(gravar) try{
       localStorage.setItem("mg_conf", JSON.stringify({
         ins:$("insumos").value, r:$("rende").value, h:$("horas").value,
         vh:$("valorHora").value, u:$("unVenda").value}));
     }catch(e){}
   }
   montaAjustes();
+  var gravar = false;
+  document.addEventListener("input", function(){ gravar = true; }, true);
+  document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#chipsUn button")) gravar = true; }, true);
   var ok = false;
   try{
     var d = JSON.parse(localStorage.getItem("mg_conf")||"null");
     if(d){ $("insumos").value=d.ins; $("rende").value=d.r; $("horas").value=d.h;
            $("valorHora").value=d.vh; $("unVenda").value=d.u; ok = true; }
   }catch(e){}
+  if(!ok && modoVideo){ $("insumos").value="55,70"; $("rende").value="1"; $("horas").value="4,5";
+           $("valorHora").value="25"; $("unVenda").value="1"; ok = true;
+           document.body.className += " modo-video"; }
   if(!ok){ $("insumos").value="13,96"; $("rende").value="30"; $("horas").value="0,5";
            $("valorHora").value="25"; $("unVenda").value="100"; }
+  document.querySelectorAll("#chipsUn button").forEach(function(x){
+    x.classList.toggle("on", x.dataset.u===$("unVenda").value);
+  });
   ["insumos","rende","horas","valorHora","unVenda"].forEach(function(id){
     $(id).addEventListener("input", function(){
       document.querySelectorAll("#chipsUn button").forEach(function(x){
@@ -226,6 +325,34 @@
     });
   });
   calc();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* Medição sem nada visível (como o Teste A da hamburgueria): só o nome do evento, nenhum número digitado sai do celular. */
+  function conta(nome){
+    var n = 0;
+    (function tenta(){
+      try{
+        if(window.goatcounter && window.goatcounter.count){
+          window.goatcounter.count({path: nome, title: nome, event: true});
+        } else if(n++ < 20){ setTimeout(tenta, 500); }
+      }catch(e){}
+    })();
+  }
+  var usou = false;
+  ["insumos","rende","horas","valorHora","unVenda"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el){ el.addEventListener("input", function(){ if(!usou){ usou = true; conta("usou-conta-confeitaria"); } }); }
+  });
+  var oferta = document.getElementById("planilha");
+  if(oferta && "IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); conta("viu-oferta-confeitaria"); } });
+    }, {threshold: 0.3});
+    io.observe(oferta);
+  }
 })();
 </script>
 <script data-goatcounter="https://margemgorda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
