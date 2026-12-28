@@ -82,6 +82,18 @@
   .print .rolo{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .print img{display:block;height:120px;width:auto;max-width:none}
   .print figcaption{color:#7A5A6B;font-size:.75rem;padding:6px 16px}
+  .video{margin:0 0 12px}
+  .video video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #E8D5DF;background:#FAF5F8}
+  .video figcaption{color:#7A5A6B;font-size:.75rem;padding:6px 2px 0}
+  .rolo-dica{font-size:.75rem;color:#7A5A6B;margin:-4px 0 8px}
+  .gal-tit{font-size:.8rem;font-weight:800;color:#4A1E33;margin:10px 0 6px}
+  .trilho{display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px 12px;padding:0 16px 6px;scroll-snap-type:x mandatory}
+  .trilho figure{flex:0 0 auto;margin:0;scroll-snap-align:start}
+  .trilho a{display:block}
+  .trilho img{display:block;height:130px;width:auto;max-width:none;border:1px solid #E8D5DF;border-radius:8px;background:#fff}
+  .trilho.manual img{height:190px}
+  .trilho figcaption{font-size:.72rem;color:#7A5A6B;width:348px;padding-top:4px}
+  .trilho.manual figcaption{width:134px}
   .fatos{margin:0 0 14px;padding:0}
   .fatos div{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:8px 0;border-top:1px solid #F0E3EA;font-size:.85rem}
   .fatos dt{font-weight:800;color:#4A1E33}
@@ -213,6 +225,47 @@
         <div class="rolo"><img src="print-cardapio-confeitaria.png" width="2110" height="284" alt="Tela real da aba Cardápio da planilha, com 3 receitas de exemplo: brigadeiro tradicional, bolo de pote de chocolate e bolo recheado de 2 kg, que sai a R$ 197,90 na encomenda no Pix."></div>
         <figcaption>Tela real da aba Cardápio, com os números de exemplo que vêm na planilha. Arraste para o lado: o bolo recheado de 2 kg sai a R$ 197,90 no Pix.</figcaption>
       </figure>
+      <h3>Veja a planilha funcionando</h3>
+      <figure class="video">
+        <video src="conf-video-computador.mp4" poster="conf-video-computador.jpg" width="1080" height="1350" controls muted playsinline preload="none" data-evento="video-computador-confeitaria"></video>
+        <figcaption><b>No computador</b>, no Google Planilhas. No exemplo, o leite condensado sobe de R$ 6,50 para R$ 8,00, e o cardápio refaz os preços sozinho. Sem som.</figcaption>
+      </figure>
+      <h3>Veja tudo o que vem</h3>
+      <p class="rolo-dica">Telas reais, com os números de exemplo que vêm na planilha e no manual. Arraste para o lado. Toque numa imagem para abrir e afaste dois dedos na tela para aumentar.</p>
+      <div class="gal-tit">A planilha: o LEIA-ME e as 8 abas</div>
+      <div class="trilho abas">
+        <figure><a href="conf-aba-leia-me.jpg" target="_blank" rel="noopener"><img src="conf-aba-leia-me.jpg" width="1340" height="501" loading="lazy" alt="Tela real da aba LEIA-ME da planilha, aberta no Google Planilhas, com os números de exemplo."></a><figcaption><b>LEIA-ME</b>: como começar, em 4 passos, e o que faz cada aba.</figcaption></figure>
+        <figure><a href="conf-aba-insumos.jpg" target="_blank" rel="noopener"><img src="conf-aba-insumos.jpg" width="1340" height="501" loading="lazy" alt="Tela real da aba INSUMOS da planilha, aberta no Google Planilhas, com os números de exemplo."></a><figcaption><b>INSUMOS</b>: a sua lista de compras, com o rendimento e o custo de cada porção.</figcaption></figure>
+        <figure><a href="conf-aba-receitas.jpg" target="_blank" rel="noopener"><img src="conf-aba-receitas.jpg" width="1340" height="501" loading="lazy" alt="Tela real da aba RECEITAS da planilha, aberta no Google Planilhas, com os números de exemplo."></a><figcaption><b>RECEITAS</b>: a ficha técnica, com os ingredientes de cada receita.</figcaption></figure>
+        <figure><a href="conf-aba-cardapio.jpg" target="_blank" rel="noopener"><img src="conf-aba-cardapio.jpg" width="1340" height="501" loading="lazy" alt="Tela real da aba CARDAPIO da planilha, aberta no Google Planilhas, com os números de exemplo."></a><figcaption><b>CARDAPIO</b>: o custo com a sua hora e o preço em cada canal.</figcaption></figure>
+        <figure><a href="conf-aba-canais.jpg" target="_blank" rel="noopener"><img src="conf-aba-canais.jpg" width="1340" height="501" loading="lazy" alt="Tela real da aba CANAIS da planilha, aberta no Google Planilhas, com os números de exemplo."></a><figcaption><b>CANAIS</b>: as taxas e a margem de cada canal, para você mudar quando quiser.</figcaption></figure>
+        <figure><a href="conf-aba-orcamento.jpg" target="_blank" rel="noopener"><img src="conf-aba-orcamento.jpg" width="1340" height="501" loading="lazy" alt="Tela real da aba ORCAMENTO da planilha, aberta no Google Planilhas, com os números de exemplo."></a><figcaption><b>ORCAMENTO</b>: o orçamento de encomenda com o sinal, para mandar no WhatsApp.</figcaption></figure>
+        <figure><a href="conf-aba-equilibrio.jpg" target="_blank" rel="noopener"><img src="conf-aba-equilibrio.jpg" width="1340" height="501" loading="lazy" alt="Tela real da aba EQUILIBRIO da planilha, aberta no Google Planilhas, com os números de exemplo."></a><figcaption><b>EQUILIBRIO</b>: quantas vendas pagam o mês.</figcaption></figure>
+        <figure><a href="conf-aba-descontos.jpg" target="_blank" rel="noopener"><img src="conf-aba-descontos.jpg" width="1340" height="501" loading="lazy" alt="Tela real da aba DESCONTOS da planilha, aberta no Google Planilhas, com os números de exemplo."></a><figcaption><b>DESCONTOS</b>: quanto a mais você precisa vender, com desconto, para lucrar o mesmo.</figcaption></figure>
+        <figure><a href="conf-aba-mei-2027.jpg" target="_blank" rel="noopener"><img src="conf-aba-mei-2027.jpg" width="1340" height="501" loading="lazy" alt="Tela real da aba MEI 2027 da planilha, aberta no Google Planilhas, com os números de exemplo."></a><figcaption><b>MEI 2027</b>: o DAS de 2027 e quanto dele vai em cada venda.</figcaption></figure>
+      </div>
+      <div class="gal-tit">O manual em PDF: as 19 páginas</div>
+      <div class="trilho manual">
+        <figure><a href="conf-manual-01.jpg" target="_blank" rel="noopener"><img src="conf-manual-01.jpg" width="400" height="566" loading="lazy" alt="Página 1 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 1: capa</figcaption></figure>
+        <figure><a href="conf-manual-02.jpg" target="_blank" rel="noopener"><img src="conf-manual-02.jpg" width="400" height="566" loading="lazy" alt="Página 2 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 2: sobre este manual</figcaption></figure>
+        <figure><a href="conf-manual-03.jpg" target="_blank" rel="noopener"><img src="conf-manual-03.jpg" width="400" height="566" loading="lazy" alt="Página 3 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 3: sumário</figcaption></figure>
+        <figure><a href="conf-manual-04.jpg" target="_blank" rel="noopener"><img src="conf-manual-04.jpg" width="400" height="566" loading="lazy" alt="Página 4 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 4: Parte 1, a base da conta</figcaption></figure>
+        <figure><a href="conf-manual-05.jpg" target="_blank" rel="noopener"><img src="conf-manual-05.jpg" width="400" height="566" loading="lazy" alt="Página 5 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 5: a confeitaria cheia e sem lucro</figcaption></figure>
+        <figure><a href="conf-manual-06.jpg" target="_blank" rel="noopener"><img src="conf-manual-06.jpg" width="400" height="566" loading="lazy" alt="Página 6 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 6: insumos e rendimento real</figcaption></figure>
+        <figure><a href="conf-manual-07.jpg" target="_blank" rel="noopener"><img src="conf-manual-07.jpg" width="400" height="566" loading="lazy" alt="Página 7 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 7: o preço da sua hora</figcaption></figure>
+        <figure><a href="conf-manual-08.jpg" target="_blank" rel="noopener"><img src="conf-manual-08.jpg" width="400" height="566" loading="lazy" alt="Página 8 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 8: ficha técnica com mão de obra</figcaption></figure>
+        <figure><a href="conf-manual-09.jpg" target="_blank" rel="noopener"><img src="conf-manual-09.jpg" width="400" height="566" loading="lazy" alt="Página 9 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 9: Parte 2, o preço por canal</figcaption></figure>
+        <figure><a href="conf-manual-10.jpg" target="_blank" rel="noopener"><img src="conf-manual-10.jpg" width="400" height="566" loading="lazy" alt="Página 10 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 10: a fórmula do preço</figcaption></figure>
+        <figure><a href="conf-manual-11.jpg" target="_blank" rel="noopener"><img src="conf-manual-11.jpg" width="400" height="566" loading="lazy" alt="Página 11 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 11: encomenda, vitrine, iFood e revenda</figcaption></figure>
+        <figure><a href="conf-manual-12.jpg" target="_blank" rel="noopener"><img src="conf-manual-12.jpg" width="400" height="566" loading="lazy" alt="Página 12 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 12: bolo por quilo, fatia, pote e cento</figcaption></figure>
+        <figure><a href="conf-manual-13.jpg" target="_blank" rel="noopener"><img src="conf-manual-13.jpg" width="400" height="566" loading="lazy" alt="Página 13 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 13: orçamento com sinal e prazo</figcaption></figure>
+        <figure><a href="conf-manual-14.jpg" target="_blank" rel="noopener"><img src="conf-manual-14.jpg" width="400" height="566" loading="lazy" alt="Página 14 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 14: datas comemorativas e promoções</figcaption></figure>
+        <figure><a href="conf-manual-15.jpg" target="_blank" rel="noopener"><img src="conf-manual-15.jpg" width="400" height="566" loading="lazy" alt="Página 15 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 15: Parte 3, o mês no azul</figcaption></figure>
+        <figure><a href="conf-manual-16.jpg" target="_blank" rel="noopener"><img src="conf-manual-16.jpg" width="400" height="566" loading="lazy" alt="Página 16 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 16: ponto de equilíbrio</figcaption></figure>
+        <figure><a href="conf-manual-17.jpg" target="_blank" rel="noopener"><img src="conf-manual-17.jpg" width="400" height="566" loading="lazy" alt="Página 17 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 17: o MEI em 2027 e o DAS no preço</figcaption></figure>
+        <figure><a href="conf-manual-18.jpg" target="_blank" rel="noopener"><img src="conf-manual-18.jpg" width="400" height="566" loading="lazy" alt="Página 18 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 18: como usar a planilha</figcaption></figure>
+        <figure><a href="conf-manual-19.jpg" target="_blank" rel="noopener"><img src="conf-manual-19.jpg" width="400" height="566" loading="lazy" alt="Página 19 do manual em PDF da Planilha da Confeitaria."></a><figcaption>pág. 19: resumo e checklist final</figcaption></figure>
+      </div>
       <dl class="fatos">
         <div><dt>Entrega</dt><dd>Acesso na área de membros da Kiwify assim que o pagamento é aprovado (no boleto, até 2 dias úteis).</dd></div>
         <div><dt>Onde usa</dt><dd>No Excel ou no Google Planilhas, que é grátis, no computador. No celular, use a calculadora que vem junto.</dd></div>
@@ -374,6 +427,10 @@
     }, {threshold: 0.3});
     io.observe(oferta);
   }
+  Array.prototype.forEach.call(document.querySelectorAll("video[data-evento]"), function(v){
+    var foi = false;
+    v.addEventListener("play", function(){ if(!foi){ foi = true; conta(v.getAttribute("data-evento")); } });
+  });
 })();
 </script>
 <script data-goatcounter="https://margemgorda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
