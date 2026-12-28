@@ -99,6 +99,12 @@
   a.volta{color:#A83A63;font-weight:700;font-size:.85rem;text-decoration:none}
   footer{color:#9C7A8B;font-size:.72rem;text-align:center;padding:4px 14px 0}
   footer a{color:#A83A63}
+  .dica{font-size:.8rem;color:#7A5A6B;margin-top:10px}
+  table.compara{width:100%;border-collapse:collapse;font-size:.82rem;margin:4px 0 14px}
+  .compara th{background:#632A46;color:#fff;text-align:left;padding:7px 8px;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em}
+  .compara td{padding:8px;border-bottom:1px solid #E8D5DF;vertical-align:top}
+  .compara td:first-child{font-weight:700}
+  .compara tr:nth-child(even) td{background:#FAF5F8}
 </style>
 </head>
 <body>
@@ -109,12 +115,12 @@
 </header>
 
 <div class="wrap">
-  <p class="aviso-video">No exemplo do vídeo, o mínimo do bolo decorado é R$ 247,90. Com 40% do preço para as contas e o lucro, a conta abaixo dá R$ 280,90 no Pix. Troque pelos seus números.</p>
+  <p class="aviso-video">No vídeo, o mínimo do bolo decorado de exemplo é R$ 247,90. Ele paga os ingredientes e as 4,5 horas, e sobram os mesmos R$ 79,70 do liso. A conta abaixo dá R$ 280,90 no Pix, porque 40% do preço ficam para as contas e o lucro. Troque pelos seus números.</p>
   <h1>Quanto cobrar pelo seu bolo ou doce, com a sua hora no preço?</h1>
   <p class="sub">Calculadora grátis, sem cadastro: ponha os seus números e veja o preço em cada canal e quanto sobra.</p>
   <ul class="selos">
     <li>Grátis, no celular</li>
-    <li><a href="#planilha">Planilha completa: R$ 37</a></li>
+    <li><a href="#planilha">Planilha da Confeitaria: R$ 37</a></li>
     <li>Garantia de 7 dias pela Kiwify</li>
   </ul>
 
@@ -147,6 +153,8 @@
         <button type="button" data-u="50">50</button>
         <button type="button" data-u="100" class="on">Cento</button>
       </div>
+      <p class="dica">Vende por quilo? Em "Rende", ponha quantos quilos a receita dá. Em "Unidades por venda", ponha 1. O preço sai por quilo.</p>
+      <p class="dica">Bento cake: em "Rende", ponha quantos bentos a receita dá. Em "Unidades por venda", ponha 1. Nas horas, conte a decoração de todos os bentos.</p>
     </div>
     <div class="custo-chip" id="chipCusto">
       <span>Custo por venda: <b id="custoVenda">-</b></span>
@@ -172,20 +180,33 @@
     <div class="oferta-topo">
       <img class="thumb" src="capa-confeitaria.png" width="720" height="600" alt="Capa da Planilha da Confeitaria da Margem Gorda: a planilha aberta num notebook e o manual em PDF. É a mesma imagem da página de pagamento.">
       <div>
-        <div class="rot">A planilha completa</div>
+        <div class="rot">A planilha</div>
         <h2>Planilha da Confeitaria + manual</h2>
         <div class="preco">R$ 37<small>pagamento único</small></div>
       </div>
     </div>
     <div class="oferta-corpo">
-      <p class="garantia-linha">Garantia de 7 dias, contados da compra: se não servir, peça o reembolso pela própria Kiwify e receba o dinheiro de volta.</p>
+      <p class="garantia-linha">Garantia de 7 dias, contados da compra: se não servir ou se você não conseguir usar a planilha, peça o reembolso pela própria Kiwify e receba o dinheiro de volta.</p>
       <a class="comprar" href="https://pay.kiwify.com.br/2ajU8Le?src=site&amp;split=1" target="_blank" rel="noopener" data-goatcounter-click="comprar-confeitaria" data-goatcounter-title="Botão Comprar: confeitaria">Quero a planilha por R$ 37</a>
-      <p class="depois">R$ 37 no Pix, no boleto ou em 1x no cartão (parcelado, tem os juros da Kiwify). O pagamento é feito na página da Kiwify, com esta mesma imagem.</p>
+      <p class="depois">R$ 37 no Pix, no boleto ou em 1x no cartão (parcelado, tem os juros da Kiwify). O pagamento é feito na página da Kiwify, com esta mesma imagem. Lá a Kiwify pede nome, e-mail, CPF e telefone. Quando o pagamento é aprovado, o acesso chega por e-mail.</p>
+      <p class="depois">Dúvida antes de pagar? Escreva para <a href="mailto:contato.margemgorda@gmail.com" data-goatcounter-click="contato-email-oferta-confeitaria" data-goatcounter-title="E-mail na oferta: confeitaria">contato.margemgorda@gmail.com</a> ou no direct do <a href="https://www.instagram.com/margemgorda/" target="_blank" rel="noopener" data-goatcounter-click="contato-direct-oferta-confeitaria" data-goatcounter-title="Direct na oferta: confeitaria">@margemgorda</a>.</p>
+      <h3>A conta grátis desta página e a planilha</h3>
+      <table class="compara">
+        <thead><tr><th></th><th>Grátis (esta página)</th><th>Planilha</th></tr></thead>
+        <tbody>
+          <tr><td>Produtos</td><td>1 por vez</td><td>Até 20 produtos lado a lado, cada um com a sua receita</td></tr>
+          <tr><td>Receitas</td><td>Você soma os ingredientes antes</td><td>Cada receita com os seus ingredientes: você troca o preço da farinha, e os preços que usam farinha se refazem</td></tr>
+          <tr><td>Preço por canal</td><td>Sim</td><td>Sim, e as taxas que você muda ficam guardadas no arquivo</td></tr>
+          <tr><td>Orçamento com sinal</td><td>Não</td><td>Sim, pronto para mandar no WhatsApp</td></tr>
+          <tr><td>Quantas vendas pagam o mês</td><td>Não</td><td>Sim</td></tr>
+          <tr><td>Descontos e MEI 2027</td><td>Não</td><td>Sim</td></tr>
+        </tbody>
+      </table>
       <h3>O que você recebe</h3>
       <ul class="itens">
         <li>Planilha de Excel com 8 abas: ingredientes, receitas, cardápio com a sua hora, canais, orçamento com sinal, ponto de equilíbrio, descontos e MEI 2027.</li>
         <li>Manual em PDF, com 19 páginas: a conta da sua hora, preço por quilo, cento e pote, revenda e iFood.</li>
-        <li>Calculadora de celular, para a conta rápida sem computador.</li>
+        <li>A calculadora desta página num arquivo para o celular.</li>
         <li>As taxas do iFood, da maquininha e do link numa aba que você muda.</li>
       </ul>
       <figure class="print">
@@ -194,7 +215,7 @@
       </figure>
       <dl class="fatos">
         <div><dt>Entrega</dt><dd>Acesso na área de membros da Kiwify assim que o pagamento é aprovado (no boleto, até 2 dias úteis).</dd></div>
-        <div><dt>Onde usa</dt><dd>A planilha é de Excel, no computador. No celular, use a calculadora de celular que vem junto.</dd></div>
+        <div><dt>Onde usa</dt><dd>No Excel ou no Google Planilhas, que é grátis, no computador. No celular, use a calculadora que vem junto.</dd></div>
       </dl>
       <a class="comprar" href="https://pay.kiwify.com.br/2ajU8Le?src=site&amp;split=1" target="_blank" rel="noopener" data-goatcounter-click="comprar-confeitaria-fim" data-goatcounter-title="Botão Comprar: confeitaria, fim da oferta">Quero a planilha por R$ 37</a>
     </div>
