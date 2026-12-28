@@ -422,9 +422,12 @@
   });
   var oferta = document.getElementById("planilha");
   if(oferta && "IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); conta("viu-oferta-confeitaria"); } });
-    }, {threshold: 0.3});
+    /* Conta quando 540 px da oferta (ou 80% da tela, em celular baixo) já apareceram. Não depende da altura da seção. */
+    var passos = [], viu = false, io;
+    for(var k = 0; k <= 200; k++){ passos.push(k / 200); }
+    io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(!viu && e.isIntersecting && e.intersectionRect.height >= Math.min(540, window.innerHeight * 0.8)){ viu = true; io.disconnect(); conta("viu-oferta-confeitaria"); } });
+    }, {threshold: passos});
     io.observe(oferta);
   }
   Array.prototype.forEach.call(document.querySelectorAll("video[data-evento]"), function(v){
