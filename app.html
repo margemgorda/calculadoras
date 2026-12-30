@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App de preço para pequeno negócio | Margem Gorda</title>
+<meta name="description" content="O preço certo e quanto sobra em cada venda, no celular. 7 dias grátis, sem cartão. Depois, R$ 29,90 por mês, só se você quiser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pediram o preço e você respondeu de cabeça?">
+<meta property="og:description" content="O app mostra o preço certo e quanto sobra, no celular. 7 dias grátis, sem cartão.">
+<meta property="og:image" content="https://margemgorda.github.io/calculadoras/app-capa.jpg">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{background:#FAF5F8;color:#332028;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.45;padding-bottom:30px}
+  img{max-width:100%}
+  .wrap{max-width:440px;margin:0 auto;padding:0 14px}
+  header{background:#4A1E33;color:#fff;padding:14px 0 12px;border-bottom:3px solid #D4547F}
+  .logo{font-weight:800;font-size:1rem;white-space:nowrap}
+  .logo em{font-style:normal;color:#D4547F}
+  .logo span{font-weight:600;opacity:.75;font-size:.8rem;letter-spacing:.06em;margin-left:6px}
+  h1{font-size:1.4rem;font-weight:800;line-height:1.2;margin:16px 0 8px}
+  h2{font-size:1.1rem;font-weight:800;line-height:1.25;margin:26px 0 8px;color:#4A1E33}
+  p{margin-bottom:10px}
+  a{color:#A83A63;font-weight:700}
+  .bolo{margin:0 0 10px}
+  .bolo img{display:block;width:100%;height:auto;border-radius:12px}
+  figcaption,.miudo{color:#7A5A6B;font-size:.78rem}
+  .bolo figcaption{padding-top:5px}
+  .comprar{display:block;margin:4px 0 0;padding:15px 12px;border-radius:12px;background:#4A1E33;color:#fff;
+    text-align:center;font-weight:800;font-size:1.05rem;text-decoration:none;border-bottom:3px solid #D4547F}
+  .depois{font-size:.8rem;color:#7A5A6B;text-align:center;margin:8px 0 0}
+  .bloco{background:#fff;border:1px solid #E8D5DF;border-radius:14px;padding:16px;margin-bottom:12px}
+
+  /* As telas do app: só esta faixa corre para o lado, a página não */
+  .trilho{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px 8px;scroll-snap-type:x proximity}
+  .trilho figure{flex:0 0 210px;margin:0;scroll-snap-align:center}
+  .trilho img{display:block;width:210px;height:auto;border:1px solid #E8D5DF;border-radius:14px;background:#fff}
+  .trilho figcaption{padding-top:7px;font-size:.84rem;color:#332028}
+  .so{display:inline-block;font-size:.7rem;font-weight:800;color:#A83A63;background:#FBEFF4;border:1px solid #E5B8CB;border-radius:999px;padding:1px 8px;margin-bottom:3px}
+
+  /* A comparação: 3 colunas iguais que sempre cabem na tela */
+  table.tres{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #E8D5DF;border-radius:14px;overflow:hidden;font-size:.81rem;line-height:1.35}
+  .tres th,.tres td{padding:7px 6px 9px;text-align:center;vertical-align:top;overflow-wrap:break-word;font-weight:500}
+  .tres thead th{font-size:.88rem;font-weight:800;color:#4A1E33;background:#F4E6ED;padding:10px 4px;vertical-align:middle}
+  .tres .linha th{font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#7A5A6B;padding:9px 6px 0;border-top:1px solid #E8D5DF;
+    background:linear-gradient(90deg,#fff 50%,#FBEFF4 50%)}
+  .tres .app{background:#FBEFF4;font-weight:700}
+  .tres thead .app{background:#4A1E33;color:#fff}
+  .tres b{display:block;font-size:.98rem;font-weight:800;color:#4A1E33}
+  .tres a{display:block;padding:11px 3px;border-radius:10px;border:1.5px solid #4A1E33;color:#4A1E33;background:#fff;font-weight:800;line-height:1.2;text-decoration:none}
+  .tres .app a{background:#4A1E33;color:#fff}
+  .tres .pe td{padding:10px 5px 12px;vertical-align:middle}
+
+  .itens{list-style:none;padding:0;margin:0 0 12px}
+  .itens li{position:relative;padding-left:18px;margin-bottom:7px;font-size:.92rem}
+  .itens li::before{content:"";position:absolute;left:2px;top:.5em;width:8px;height:8px;border-radius:2px;background:#D4547F}
+  .ramos div{border-top:1px solid #F0E3EA;padding:10px 0;font-size:.88rem}
+  .ramos div:first-child{border-top:0;padding-top:0}
+  .ramos div:last-child{padding-bottom:0}
+  .ramos b{display:block;color:#4A1E33;font-size:.95rem}
+  .ramos span{display:block;color:#7A5A6B;margin:2px 0}
+  .ramos a{display:table;padding:5px 0}
+  details{border-top:1px solid #F0E3EA;font-size:.9rem}
+  details:first-child{border-top:0}
+  summary{cursor:pointer;font-weight:700;color:#A83A63;list-style:none;padding:11px 0}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+ ";font-weight:800}
+  details[open] summary::before{content:"- "}
+  .faq{padding:4px 16px}
+  .quem h3{font-size:.9rem;font-weight:800;margin-bottom:4px}
+  .quem p{font-size:.85rem;margin-bottom:10px}
+  .fim{text-align:center;margin-top:24px}
+  .fim h2{margin-top:0}
+  footer{color:#7A5A6B;font-size:.75rem;text-align:center;padding:18px 14px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">MARGEM <em>GORDA</em><span>APP</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Pediram o preço no WhatsApp e você respondeu de cabeça?</h1>
+  <p>No exemplo, o bolo de 2 kg saiu por R$ 150. O certo é R$ 197,90. São <b>R$ 47,90 que ficam para trás</b> em cada bolo.</p>
+  <figure class="bolo">
+    <img src="app-bolo.jpg" width="900" height="363" alt="Tela real do app: bolo recheado de 2 kg com preço combinado de R$ 150. O app avisa: o certo é R$ 197,90, margem de 21%.">
+    <figcaption>Tela real do app, na Confeitaria, com números de exemplo. Ingredientes e hora de trabalho: R$ 118,20. A R$ 150, sobram R$ 31,80. Para sobrar 40%, o preço certo é R$ 197,90, e sobram R$ 79,70.</figcaption>
+  </figure>
+  <p>O app mostra o preço certo e quanto sobra <b>antes de você responder</b>.</p>
+  <a class="comprar" href="https://app.margemgorda.com.br/" target="_blank" rel="noopener" data-goatcounter-click="testar-app-topo" data-goatcounter-title="Testar o app: topo">Testar 7 dias grátis</a>
+  <p class="depois">Sem cartão e sem instalar. Depois, R$ 29,90 por mês, só se você quiser. Quem entra até 10/01 testa até 18/01.</p>
+
+  <h2>Veja o app por dentro</h2>
+  <p class="miudo">Telas reais, com números e nomes de exemplo. Arraste para o lado.</p>
+  <div class="trilho">
+    <figure><img src="app-precos.jpg" width="600" height="1298" loading="lazy" alt="Tela real do app, Cardápio: brigadeiro tradicional R$ 147,90 o cento, bolo de pote R$ 10,90 e bolo recheado de 2 kg R$ 197,90, cada um com o custo e quanto sobra."><figcaption>O preço certo de cada produto, com o custo e quanto sobra.</figcaption></figure>
+    <figure><img src="app-assistente.jpg" width="600" height="1298" loading="lazy" alt="Tela real do assistente: a pessoa escreve que o leite condensado subiu para 7,50, e o app mostra o preço antigo e o novo de cada produto antes de salvar."><figcaption>O leite condensado subiu? Escreva. O app mostra os preços novos e só salva quando você confirma.</figcaption></figure>
+    <figure><img src="app-comprei.jpg" width="600" height="1298" loading="lazy" alt="Tela real do botão Comprei: 6 latas de leite condensado a R$ 7,49, com o último preço e o preço médio das compras."><figcaption>Comprou? Toque em Comprei. O app guarda o último preço e o preço médio.</figcaption></figure>
+    <figure><img src="app-contas.jpg" width="600" height="1298" loading="lazy" alt="Tela real do app, Contas do mês: contas que somam R$ 1.449,15 por mês e o aviso de que 31 vendas pagam tudo, 1 ou 2 por dia."><figcaption>Quantas vendas pagam o aluguel e a luz, quanto custa um desconto e o seu MEI em 2027.</figcaption></figure>
+    <figure><img src="app-foto.jpg" width="600" height="1298" loading="lazy" alt="Tela real do pedido por print: o app leu a conversa e montou cliente, produtos, entrega e sinal, para conferir antes de salvar."><figcaption><span class="so">Só na Confeitaria</span><br>Mande o print da conversa. O pedido sai montado, e você confere.</figcaption></figure>
+    <figure><img src="app-pedido.jpg" width="600" height="1298" loading="lazy" alt="Tela real de um pedido com brigadeiro e bolo: total de R$ 297,90, sobra de R$ 91,52 e o aviso de que está abaixo da meta."><figcaption><span class="so">Só na Confeitaria</span><br>Quanto sobra no pedido, antes de fechar.</figcaption></figure>
+    <figure><img src="app-producao.jpg" width="600" height="1298" loading="lazy" alt="Tela real da Produção: 16 receitas por fazer, 12 horas e 30 minutos de trabalho, com o que falta de cada produto."><figcaption><span class="so">Só na Confeitaria</span><br>O que falta fazer, quantas receitas e quanto tempo.</figcaption></figure>
+    <figure><img src="app-caixa.jpg" width="600" height="1298" loading="lazy" alt="Tela real do Caixa do mês: vendido R$ 1.534,10, separado em ingredientes, hora de trabalho e sobra, com o que falta receber."><figcaption><span class="so">Só na Confeitaria</span><br>O caixa do mês: para onde foi o dinheiro e quem falta pagar.</figcaption></figure>
+  </div>
+
+  <h2>Escolha o seu jeito</h2>
+  <table class="tres" id="comparar">
+    <thead><tr><th scope="col">Planilha</th><th scope="col" class="app">App</th></tr></thead>
+    <tbody>
+      <tr class="linha"><th colspan="2">Preço</th></tr>
+      <tr><td><b>R$ 37</b>uma vez, com 7 dias de garantia</td><td class="app"><b>R$ 29,90</b>por mês, depois de 7 dias grátis</td></tr>
+      <tr class="linha"><th colspan="2">O que faz</th></tr>
+      <tr><td>Custo, preço, orçamento, contas do mês, desconto e MEI</td><td class="app">O mesmo na Confeitaria, mais pedidos, produção e caixa</td></tr>
+      <tr class="linha"><th colspan="2">Onde abre</th></tr>
+      <tr><td>No computador, com Excel ou LibreOffice (grátis)</td><td class="app">No celular e no computador, sem instalar</td></tr>
+      <tr class="linha"><th colspan="2">Quem cadastra</th></tr>
+      <tr><td>Você</td><td class="app">Você</td></tr>
+      <tr class="linha"><th colspan="2">Quando um custo sobe</th></tr>
+      <tr><td>Você troca na planilha, e os preços se refazem</td><td class="app">Você escreve o que mudou, e os preços se refazem</td></tr>
+      <tr class="linha"><th colspan="2">Boa para quem</th></tr>
+      <tr><td>prefere o computador e não quer mensalidade</td><td class="app">passa preço pelo celular</td></tr>
+      <tr class="pe"><td><a href="confeitaria.html#planilha" data-goatcounter-click="comprar-planilha-app" data-goatcounter-title="Página do app: planilha da Confeitaria">Ver a da Confeitaria</a></td><td class="app"><a href="https://app.margemgorda.com.br/" target="_blank" rel="noopener" data-goatcounter-click="testar-app-comparar" data-goatcounter-title="Testar o app: comparação">Testar 7 dias grátis</a></td></tr>
+    </tbody>
+  </table>
+  <p style="margin:10px 0 0;font-size:.9rem"><b>Na Confeitaria, o app faz o que a planilha faz</b>: custo, preço em cada canal, orçamento, contas do mês, desconto e MEI. E ainda cuida dos pedidos, da produção e do caixa. Nos outros ramos, uma parte ainda está só na planilha: veja a lista.</p>
+
+  <h2>O que cada ramo tem hoje</h2>
+  <div class="bloco ramos">
+    <div><b>Em todos os ramos</b>O custo e o preço certo de cada produto ou serviço, com as taxas. O assistente, em que você escreve o que mudou. As contas do mês: quantas vendas pagam tudo, quanto custa um desconto e o DAS e o limite do MEI em 2027.</div>
+    <div><b>Confeitaria</b>Também: preço em cada canal, botão Comprei, pedidos com sinal e falta receber, clientes, pedido por foto ou print, produção do dia, lista de ingredientes e caixa do mês.<a href="confeitaria.html#planilha" data-goatcounter-click="ver-planilha-app-confeitaria" data-goatcounter-title="Página do app: lista, planilha da Confeitaria">Ver a planilha</a></div>
+    <div><b>Hamburgueria</b>Também: preço no balcão, no delivery próprio, no iFood e no 99Food, e o botão Comprei.<span>Por enquanto, só na planilha: combos e engenharia de cardápio, que mostra o que vende mais e o que deixa mais.</span><a href="hamburgueria.html" data-goatcounter-click="ver-planilha-app-hamburgueria" data-goatcounter-title="Página do app: planilha da Hamburgueria">Ver a planilha</a></div>
+    <div><b>Barbearia</b>Também: preço pela hora da cadeira, com a comissão do barbeiro, e o botão Comprei.<span>Por enquanto, só na planilha: combos, clube de assinatura e revenda.</span><a href="barbearia.html" data-goatcounter-click="ver-planilha-app-barbearia" data-goatcounter-title="Página do app: planilha da Barbearia">Ver a planilha</a></div>
+    <div><b>Beleza</b>Também: preço pelo tempo e pelo material de cada serviço, e o botão Comprei.<span>Por enquanto, só na planilha: manutenção, faltas e sinal, pacotes e onde trabalhar.</span><a href="beleza.html" data-goatcounter-click="ver-planilha-app-beleza" data-goatcounter-title="Página do app: planilha da Beleza">Ver a planilha</a></div>
+    <div><b>Vendas online</b>Também: preço na Shopee, no Mercado Livre, no TikTok Shop, na Amazon e em outros canais.<span>Por enquanto, só na planilha: DRE, que é o resultado do mês.</span><a href="vendas-online.html" data-goatcounter-click="ver-planilha-app-vendas-online" data-goatcounter-title="Página do app: planilha de Vendas online">Ver a planilha</a></div>
+  </div>
+
+  <h2>Perguntas rápidas</h2>
+  <div class="bloco faq">
+    <details><summary>Preciso instalar?</summary><p>Não. Abre no navegador, com o seu e-mail e a senha que você cria. Os mesmos números aparecem no celular e no computador.</p></details>
+    <details><summary>E depois dos 7 dias?</summary><p>Você não põe cartão, então nada é cobrado sozinho. A assinatura ainda não abriu. Por isso, quem entra até 10/01 testa até o fim do dia 18/01. Quer continuar? São R$ 29,90 por mês. Não quer? Não precisa fazer nada: os seus números ficam guardados por 30 dias, e depois a conta é apagada.</p></details>
+    <details><summary>Dá trabalho para começar?</summary><p>O app já abre com exemplos do seu ramo. Comece pelo que você mais vende: troque os preços de compra pelos seus e veja o preço certo.</p></details>
+    <details><summary>A planilha continua à venda?</summary><p>Continua, por R$ 37, uma vez. É a escolha de quem prefere o computador e não quer mensalidade.</p></details>
+  </div>
+
+  <section class="bloco quem">
+    <h3>Quem faz</h3>
+    <p>A Margem Gorda é feita por Warner Martin, formado em Gestão Empresarial e cursando pós-graduação em Ciências de Dados e Inteligência Artificial. Na página de pagamento da Kiwify, aparece o nome completo dele: Warner Wladir Martin.</p>
+    <h3>Fale com a gente</h3>
+    <p style="margin:0">Dúvida antes de testar? Escreva para <a href="mailto:contato.margemgorda@gmail.com" data-goatcounter-click="contato-email-app" data-goatcounter-title="E-mail: página do app">contato.margemgorda@gmail.com</a>. No Instagram: <a href="https://www.instagram.com/margemgorda/" target="_blank" rel="noopener" data-goatcounter-click="contato-instagram-app" data-goatcounter-title="Instagram: página do app">@margemgorda</a>.</p>
+  </section>
+
+  <section class="fim">
+    <h2>O próximo pedido de preço pode chegar hoje</h2>
+    <p>Depois que você passa o preço, não dá para cobrar de novo. Faça a conta antes.</p>
+    <a class="comprar" href="https://app.margemgorda.com.br/" target="_blank" rel="noopener" data-goatcounter-click="testar-app-fim" data-goatcounter-title="Testar o app: fim">Testar 7 dias grátis</a>
+    <p class="depois">Sem cartão. Depois, R$ 29,90 por mês, só se você quiser.</p>
+  </section>
+</div>
+<footer>Margem Gorda · <a href="index.html">calculadoras grátis</a> · <a href="https://app.margemgorda.com.br/privacidade.html" target="_blank" rel="noopener">privacidade</a></footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Medição igual à das outras páginas: só o nome do evento. */
+  function conta(nome){
+    var n = 0;
+    (function tenta(){
+      try{
+        if(window.goatcounter && window.goatcounter.count){
+          window.goatcounter.count({path: nome, title: nome, event: true});
+        } else if(n++ < 20){ setTimeout(tenta, 500); }
+      }catch(e){}
+    })();
+  }
+  /* Conta quando 300 px da comparação (ou metade da tela, em celular baixo) já apareceram. */
+  var alvo = document.getElementById("comparar");
+  if(alvo && "IntersectionObserver" in window){
+    var passos = [], viu = false, io;
+    for(var k = 0; k <= 100; k++){ passos.push(k / 100); }
+    io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(!viu && e.isIntersecting && e.intersectionRect.height >= Math.min(300, window.innerHeight * 0.5)){ viu = true; io.disconnect(); conta("viu-comparar"); } });
+    }, {threshold: passos});
+    io.observe(alvo);
+  }
+})();
+</script>
+<script data-goatcounter="https://margemgorda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="mg-origem.js" defer></script>
+</body>
+</html>
