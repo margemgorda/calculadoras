@@ -106,6 +106,8 @@
   .fim{text-align:center;margin-top:24px}
   .fim h2{margin-top:0}
   footer{color:#7A5A6B;font-size:.75rem;text-align:center;padding:18px 14px 0}
+  .insta{background:#FBEAF0;border:2px solid #D4547F;border-radius:14px;padding:12px 14px;margin:14px 0 16px;font-size:.92rem;line-height:1.4}
+  .insta b{display:block;font-size:1.02rem;font-weight:800;color:#4A1E33}
 </style>
 </head>
 <body>
@@ -116,6 +118,16 @@
 </header>
 
 <div class="wrap">
+  <p class="insta" id="insta" hidden><b>A mensalidade baixou R$&nbsp;10</b>Viu R$&nbsp;29,90 no vídeo? Agora são R$&nbsp;19,90.</p>
+  <script>
+  /* Só para quem chega pelo Instagram, até o fim do dia 02/01/2027 (Brasília), enquanto o vídeo do anúncio mostra o preço antigo. */
+  (function(){
+    var s = "";
+    try{ s = new URLSearchParams(location.search).get("src") || ""; }catch(e){}
+    var insta = /^(ig|anuncio)/i.test(s) || /instagram\./i.test(document.referrer) || /Instagram/.test(navigator.userAgent);
+    if(insta && Date.now() < Date.UTC(2027, 0, 3, 3)) document.getElementById("insta").hidden = false;
+  })();
+  </script>
   <h1>Pediram o preço no WhatsApp e você respondeu de cabeça?</h1>
   <p>Veja em duas perguntas quanto sobra em cada venda. <b>Sem cadastro.</b></p>
   <section class="bloco conta" id="conta" aria-label="Conta rápida" hidden>
