@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App de preço para pequeno negócio | Margem Gorda</title>
-<meta name="description" content="O preço certo e quanto sobra em cada venda, no celular. 7 dias grátis, sem cartão. Depois, R$ 29,90 por mês, só se você quiser.">
+<meta name="description" content="O preço certo e quanto sobra em cada venda, no celular. 7 dias grátis, sem cartão. Depois, R$ 19,90 por mês ou R$ 147 por ano, só se você quiser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pediram o preço e você respondeu de cabeça?">
 <meta property="og:description" content="O app mostra o preço certo e quanto sobra, no celular. 7 dias grátis, sem cartão.">
@@ -55,6 +55,15 @@
   .comprar.leve{background:#fff;color:#4A1E33;border:1.5px solid #4A1E33}
   .conta [hidden],.conta[hidden]{display:none}
   .conta button:focus-visible{outline:2px solid #A83A63;outline-offset:2px}
+
+  /* Os três planos */
+  .planos{display:grid;gap:8px;margin-bottom:10px}
+  .planos div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;background:#fff;border:1px solid #E8D5DF;border-radius:14px;padding:12px 14px}
+  .planos div:first-child{border:2px solid #4A1E33}
+  .planos h3{margin:0;font-size:1rem;color:#332028}
+  .planos .valor{margin:0;font-size:.9rem}
+  .planos .valor b{font-size:1.25rem;color:#4A1E33}
+  .planos .conta-plano{grid-column:1/-1;margin:0;font-size:.86rem;color:#7A5A6B}
 
   /* As telas do app: só esta faixa corre para o lado, a página não */
   .trilho{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px 8px;scroll-snap-type:x proximity}
@@ -143,7 +152,7 @@
   </section>
   <p id="c_app" hidden>No app, você faz essa conta com tudo o que vende, e os preços se refazem quando um custo muda.</p>
   <a class="comprar" id="testar" href="https://app.margemgorda.com.br/" target="_blank" rel="noopener" data-goatcounter-click="testar-app-topo" data-goatcounter-title="Testar o app: topo">Testar 7 dias grátis</a>
-  <p class="depois">Sem cartão e sem instalar. Depois, R$ 29,90 por mês, só se você quiser. Quem entra até 10/01 testa até 18/01.</p>
+  <p class="depois">Sem cartão e sem instalar. Depois, R$ 19,90 por mês ou R$ 147 por ano, só se você quiser. Quem entra até 10/01 testa até 18/01.</p>
 
   <h2>No app, o preço certo aparece antes de você responder</h2>
   <p>No exemplo, o bolo de 2 kg saiu por R$ 150. O certo é R$ 197,90. São <b>R$ 47,90 que ficam para trás</b> em cada bolo.</p>
@@ -170,7 +179,7 @@
     <thead><tr><th scope="col">Planilha</th><th scope="col" class="app">App</th></tr></thead>
     <tbody>
       <tr class="linha"><th colspan="2">Preço</th></tr>
-      <tr><td><b>R$ 37</b>uma vez, com 7 dias de garantia</td><td class="app"><b>R$ 29,90</b>por mês, depois de 7 dias grátis</td></tr>
+      <tr><td><b>R$ 37</b>uma vez, com 7 dias de garantia</td><td class="app"><b>R$ 19,90</b>por mês ou R$ 147 por ano, depois de 7 dias grátis</td></tr>
       <tr class="linha"><th colspan="2">O que faz</th></tr>
       <tr><td>Custo, preço, orçamento, contas do mês, desconto e MEI</td><td class="app">O mesmo na Confeitaria, mais pedidos, produção e caixa</td></tr>
       <tr class="linha"><th colspan="2">Onde abre</th></tr>
@@ -186,6 +195,15 @@
   </table>
   <p style="margin:10px 0 0;font-size:.9rem"><b>Na Confeitaria, o app faz o que a planilha faz</b>: custo, preço em cada canal, orçamento, contas do mês, desconto e MEI. E ainda cuida dos pedidos, da produção e do caixa. Nos outros ramos, uma parte ainda está só na planilha: veja a lista.</p>
 
+  <h2 id="planos">Quanto custa depois do teste</h2>
+  <div class="planos">
+    <div><h3>Anual</h3><p class="valor"><b>R$ 147</b> por ano</p><p class="conta-plano">Dá R$ 12,25 por mês. São R$ 91,80 a menos do que 12 meses no mensal.</p></div>
+    <div><h3>Trimestral</h3><p class="valor"><b>R$ 49,90</b> a cada 3 meses</p><p class="conta-plano">Dá R$ 16,63 por mês. São R$ 9,80 a menos do que 3 meses no mensal.</p></div>
+    <div><h3>Mensal</h3><p class="valor"><b>R$ 19,90</b> por mês</p><p class="conta-plano">A cobrança se repete todo mês, até você cancelar.</p></div>
+  </div>
+  <p class="miudo">Os três planos têm o app inteiro. Primeiro você testa, sem cartão. A assinatura ainda não abriu. Quando abrir, você escolhe o plano, e a cobrança se repete sozinha, todo mês, a cada 3 meses ou todo ano, até você cancelar.</p>
+  <a class="comprar" href="https://app.margemgorda.com.br/" target="_blank" rel="noopener" data-goatcounter-click="testar-app-planos" data-goatcounter-title="Testar o app: planos">Testar 7 dias grátis</a>
+
   <h2>O que cada ramo tem hoje</h2>
   <div class="bloco ramos">
     <div><b>Em todos os ramos</b>O custo e o preço certo de cada produto ou serviço, com as taxas. O assistente, em que você escreve o que mudou. As contas do mês: quantas vendas pagam tudo, quanto custa um desconto e o DAS e o limite do MEI em 2027.</div>
@@ -199,7 +217,7 @@
   <h2>Perguntas rápidas</h2>
   <div class="bloco faq">
     <details><summary>Preciso instalar?</summary><p>Não. Abre no navegador, com o seu e-mail e a senha que você cria. Os mesmos números aparecem no celular e no computador.</p></details>
-    <details><summary>E depois dos 7 dias?</summary><p>Você não põe cartão, então nada é cobrado sozinho. A assinatura ainda não abriu. Por isso, quem entra até 10/01 testa até o fim do dia 18/01. Quer continuar? São R$ 29,90 por mês. Não quer? Não precisa fazer nada: os seus números ficam guardados por 30 dias, e depois a conta é apagada.</p></details>
+    <details><summary>E depois dos 7 dias?</summary><p>Você não põe cartão, então nada é cobrado sozinho. A assinatura ainda não abriu. Por isso, quem entra até 10/01 testa até o fim do dia 18/01. Quer continuar? Você escolhe o plano: R$ 19,90 por mês, R$ 49,90 a cada 3 meses ou R$ 147 por ano. Não quer? Não precisa fazer nada: os seus números ficam guardados por 30 dias, e depois a conta é apagada.</p></details>
     <details><summary>Dá trabalho para começar?</summary><p>O app já abre com exemplos do seu ramo. Comece pelo que você mais vende: troque os preços de compra pelos seus e veja o preço certo.</p></details>
     <details><summary>A planilha continua à venda?</summary><p>Continua, por R$ 37, uma vez. É a escolha de quem prefere o computador e não quer mensalidade.</p></details>
   </div>
@@ -215,7 +233,7 @@
     <h2>O próximo pedido de preço pode chegar hoje</h2>
     <p>Depois que você passa o preço, não dá para cobrar de novo. Faça a conta antes.</p>
     <a class="comprar" href="https://app.margemgorda.com.br/" target="_blank" rel="noopener" data-goatcounter-click="testar-app-fim" data-goatcounter-title="Testar o app: fim">Testar 7 dias grátis</a>
-    <p class="depois">Sem cartão. Depois, R$ 29,90 por mês, só se você quiser.</p>
+    <p class="depois">Sem cartão. Depois, R$ 19,90 por mês ou R$ 147 por ano, só se você quiser.</p>
   </section>
 </div>
 <footer>Margem Gorda · <a href="index.html">calculadoras grátis</a> · <a href="https://app.margemgorda.com.br/privacidade.html" target="_blank" rel="noopener">privacidade</a></footer>
