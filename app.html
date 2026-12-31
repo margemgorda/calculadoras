@@ -32,6 +32,30 @@
   .depois{font-size:.8rem;color:#7A5A6B;text-align:center;margin:8px 0 0}
   .bloco{background:#fff;border:1px solid #E8D5DF;border-radius:14px;padding:16px;margin-bottom:12px}
 
+  /* A conta rápida: duas perguntas, sem cadastro. Um passo de cada vez no mesmo quadro */
+  .conta h2,.conta form label{display:block;margin:0 0 10px;font-size:1.1rem;font-weight:800;line-height:1.25;color:#4A1E33}
+  .conta .passo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;min-height:32px}
+  .conta .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .conta .opcoes button{min-height:52px;padding:8px;border:1.5px solid #E5B8CB;border-radius:12px;background:#FBEFF4;color:#4A1E33;font:inherit;font-weight:700;line-height:1.2;cursor:pointer}
+  .conta .volta{border:0;background:none;padding:8px 0;color:#A83A63;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;white-space:nowrap}
+  .conta .reais{display:flex;align-items:center;border:1.5px solid #C9A9B9;border-radius:12px;padding:0 12px;background:#fff}
+  .conta .reais span{font-weight:700;color:#7A5A6B}
+  .conta .reais input{flex:1;min-width:0;border:0;outline:0;padding:13px 8px;background:none;color:#332028;font:inherit;font-size:1.15rem;font-weight:700}
+  .conta .reais:focus-within{border-color:#4A1E33;box-shadow:0 0 0 2px #E5B8CB}
+  .conta .aviso{margin:6px 0 0;min-height:1.4em;color:#A32A1C;font-size:.85rem;font-weight:700}
+  .conta .ver{width:100%;margin-top:4px;padding:14px;border:0;border-bottom:3px solid #D4547F;border-radius:12px;background:#4A1E33;color:#fff;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer}
+  .conta .numero{margin:2px 0 2px;font-size:1rem;line-height:1.3;outline:0}
+  .conta .numero b{display:block;font-size:1.9rem;font-weight:800;color:#4A1E33;line-height:1.15}
+  .conta dl{margin:0 0 12px;border-top:1px solid #F0E3EA;font-size:.92rem}
+  .conta dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #F0E3EA}
+  .conta dd{margin:0;font-weight:700;white-space:nowrap}
+  .conta details{margin-bottom:4px}
+  .conta details label{display:block;margin:4px 0 5px;font-weight:700}
+  .conta details .reais{margin-bottom:12px}
+  .comprar.leve{background:#fff;color:#4A1E33;border:1.5px solid #4A1E33}
+  .conta [hidden],.conta[hidden]{display:none}
+  .conta button:focus-visible{outline:2px solid #A83A63;outline-offset:2px}
+
   /* As telas do app: só esta faixa corre para o lado, a página não */
   .trilho{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px 8px;scroll-snap-type:x proximity}
   .trilho figure{flex:0 0 210px;margin:0;scroll-snap-align:center}
@@ -84,14 +108,49 @@
 
 <div class="wrap">
   <h1>Pediram o preço no WhatsApp e você respondeu de cabeça?</h1>
+  <p>Veja em duas perguntas quanto sobra em cada venda. <b>Sem cadastro.</b></p>
+  <section class="bloco conta" id="conta" aria-label="Conta rápida" hidden>
+    <div data-passo="1">
+      <p class="miudo passo">Pergunta 1 de 2</p>
+      <h2 tabindex="-1">Qual destes você vende?</h2>
+      <div class="opcoes" id="opcoes"></div>
+      <p class="miudo">Vende pela internet? <a href="vendas-online.html" data-goatcounter-click="conta-vendas-online" data-goatcounter-title="Conta rápida: vendas online">Use a calculadora com as taxas dos sites</a>.</p>
+    </div>
+    <form data-passo="2" hidden novalidate>
+      <p class="miudo passo">Pergunta 2 de 2 <button type="button" class="volta" data-vai="1">Voltar</button></p>
+      <label for="c_preco" id="c_pergunta"></label>
+      <div class="reais"><span>R$</span><input id="c_preco" inputmode="decimal" autocomplete="off" maxlength="9" aria-describedby="c_aviso"></div>
+      <p class="aviso" id="c_aviso" role="alert"></p>
+      <button class="ver">Ver quanto sobra</button>
+    </form>
+    <div data-passo="3" hidden>
+      <p class="miudo passo"><span id="c_titulo"></span> <button type="button" class="volta" data-vai="2">Mudar o preço</button></p>
+      <div aria-live="polite">
+        <p class="numero" id="c_numero" tabindex="-1"></p>
+        <p class="miudo" id="c_fonte"></p>
+        <dl id="c_linhas"></dl>
+        <p id="c_certo"></p>
+        <p class="miudo" id="c_dai"></p>
+      </div>
+      <details id="c_meus"><summary>Trocar pelos meus custos</summary>
+        <label for="c_mat" id="c_mat_rot"></label>
+        <div class="reais"><span>R$</span><input id="c_mat" inputmode="decimal" autocomplete="off" maxlength="9"></div>
+        <div id="c_tempo"><label for="c_min" id="c_min_rot"></label>
+        <div class="reais"><input id="c_min" inputmode="decimal" autocomplete="off" maxlength="6"><span>min</span></div></div>
+      </details>
+      <button type="button" class="volta" data-vai="1">Escolher outro</button>
+    </div>
+  </section>
+  <p id="c_app" hidden>No app, você faz essa conta com tudo o que vende, e os preços se refazem quando um custo muda.</p>
+  <a class="comprar" id="testar" href="https://app.margemgorda.com.br/" target="_blank" rel="noopener" data-goatcounter-click="testar-app-topo" data-goatcounter-title="Testar o app: topo">Testar 7 dias grátis</a>
+  <p class="depois">Sem cartão e sem instalar. Depois, R$ 29,90 por mês, só se você quiser. Quem entra até 10/01 testa até 18/01.</p>
+
+  <h2>No app, o preço certo aparece antes de você responder</h2>
   <p>No exemplo, o bolo de 2 kg saiu por R$ 150. O certo é R$ 197,90. São <b>R$ 47,90 que ficam para trás</b> em cada bolo.</p>
   <figure class="bolo">
     <img src="app-bolo.jpg" width="900" height="363" alt="Tela real do app: bolo recheado de 2 kg com preço combinado de R$ 150. O app avisa: o certo é R$ 197,90, margem de 21%.">
-    <figcaption>Tela real do app, na Confeitaria, com números de exemplo. Ingredientes e hora de trabalho: R$ 118,20. A R$ 150, sobram R$ 31,80. Para sobrar 40%, o preço certo é R$ 197,90, e sobram R$ 79,70.</figcaption>
+    <figcaption>Tela real do app, na Confeitaria, com números de exemplo. O bolo custa R$ 118,20: a R$ 150, sobram R$ 31,80; a R$ 197,90, sobram R$ 79,70.</figcaption>
   </figure>
-  <p>O app mostra o preço certo e quanto sobra <b>antes de você responder</b>.</p>
-  <a class="comprar" href="https://app.margemgorda.com.br/" target="_blank" rel="noopener" data-goatcounter-click="testar-app-topo" data-goatcounter-title="Testar o app: topo">Testar 7 dias grátis</a>
-  <p class="depois">Sem cartão e sem instalar. Depois, R$ 29,90 por mês, só se você quiser. Quem entra até 10/01 testa até 18/01.</p>
 
   <h2>Veja o app por dentro</h2>
   <p class="miudo">Telas reais, com números e nomes de exemplo. Arraste para o lado.</p>
@@ -185,6 +244,105 @@
     }, {threshold: passos});
     io.observe(alvo);
   }
+})();
+</script>
+<script>
+/* Conta rápida, sem cadastro. Os custos são os exemplos do app (testados contra o motor dele). O preço que a pessoa escreve não sai daqui: só o nome do passo é contado. */
+(function(){
+  "use strict";
+  /* mat = ingredientes ou material de uma venda; min = minutos de uma venda; tempo = min x hora; margem = a do app para o ramo */
+  var P = [
+    {id: "brigadeiro", nome: "Cento de brigadeiro", onde: "no cento de brigadeiro", cada: "Em cada cento", mais: "no cento", um: "do cento", leva: "Ingredientes, forminhas e gás", de: "ingredientes, forminhas e gás", mat: 46.52, min: 100, hora: 25, tempo: 41.66, taxa: 0, margem: .4, dai: 1},
+    {id: "bolo-de-pote", nome: "Bolo de pote", onde: "no bolo de pote", cada: "Em cada pote", mais: "em cada pote", um: "de um bolo de pote", leva: "Ingredientes, pote e gás", de: "ingredientes, pote e gás", mat: 3.84, min: 5.6, hora: 25, tempo: 2.34, taxa: 0, margem: .4, dai: 1},
+    {id: "bolo-2kg", nome: "Bolo de 2 kg", onde: "no bolo recheado de 2 kg", cada: "Em cada bolo", mais: "em cada bolo", um: "de um bolo", leva: "Ingredientes, caixa e gás", de: "ingredientes, caixa e gás", mat: 55.7, min: 150, hora: 25, tempo: 62.5, taxa: 0, margem: .4, dai: 1},
+    {id: "hamburguer", nome: "Hambúrguer", onde: "no X-Salada, no balcão", cada: "Em cada lanche", mais: "em cada lanche", um: "de um lanche", leva: "Ingredientes e embalagem", de: "ingredientes e embalagem", mat: 13, min: 0, hora: 0, tempo: 0, taxa: .02, margem: .65, dai: 2},
+    {id: "corte", nome: "Corte de cabelo", onde: "no corte masculino", cada: "Em cada corte", mais: "em cada corte", um: "de um corte", leva: "Material", de: "o material", mat: 2.35, min: 40, hora: 51.49, tempo: 34.32, taxa: .02, margem: .15, dai: 3},
+    {id: "pe-e-mao", nome: "Pé e mão", onde: "no pé e mão", cada: "Em cada atendimento", mais: "em cada atendimento", um: "de um atendimento", leva: "Material", de: "o material", mat: 12, min: 90, hora: 38.96, tempo: 58.43, taxa: .02, margem: .2, dai: 3}
+  ];
+  var DAI = {1: "Do que sobra ainda saem as contas do mês, como luz e internet.", 2: "Do que sobra ainda saem a equipe, o aluguel e as outras contas do mês.", 3: "No exemplo, o valor da hora já paga as contas do mês e o seu salário."};
+  function cent(x){ return Math.round(x * 100 + 1e-7) / 100; }
+  function noventa(p){ var f = Math.floor(p + 1e-9); return p - f > .9 + 1e-9 ? f + 1.9 : f + .9; }
+  /* A mesma conta do app: preço certo = custo / (1 - taxa - margem), com final ,90 */
+  function faz(p, preco, mat, tempo){
+    var taxa = cent(preco * p.taxa), custo = mat + tempo;
+    var r = {taxa: taxa, sobra: cent(preco - taxa - custo), certo: noventa(custo / (1 - p.taxa - p.margem))};
+    r.bom = preco * (1 - p.taxa) - custo >= preco * p.margem - .005;
+    r.soMat = cent(preco - taxa - mat);
+    return r;
+  }
+  if(typeof window === "undefined"){ module.exports = {P: P, faz: faz}; return; }
+
+  var caixa = document.getElementById("conta"), p = null, preco = 0, mat = 0, tempo = 0, seus = false, feito = {};
+  function $(id){ return document.getElementById(id); }
+  function brl(x){ var s = Math.abs(x).toFixed(2).split("."); return "R$ " + s[0].replace(/\B(?=(\d{3})+$)/g, ".") + "," + s[1]; }
+  function num(x){ return String(x).replace(".", ","); }
+  /* Aceita 120, 120,5, 1.200,50 e R$ 120. Ponto só é decimal quando não separa milhar */
+  function le(t){
+    t = String(t).replace(/[^\d.,]/g, "");
+    if(t.indexOf(",") >= 0){ t = t.replace(/\./g, "").replace(",", "."); }
+    else if(/^\d{1,3}(\.\d{3})+$/.test(t)){ t = t.replace(/\./g, ""); }
+    var v = t === "" ? NaN : Number(t); return isFinite(v) && v >= 0 ? v : NaN;
+  }
+  function conta(nome){
+    if(feito[nome]){ return; } feito[nome] = 1;
+    var n = 0;
+    (function tenta(){
+      try{
+        if(window.goatcounter && window.goatcounter.count){ window.goatcounter.count({path: nome, title: "Conta rápida: " + nome, event: true}); }
+        else if(n++ < 20){ setTimeout(tenta, 500); }
+      }catch(e){}
+    })();
+  }
+  function vai(n){
+    var l = caixa.querySelectorAll("[data-passo]"), i;
+    for(i = 0; i < l.length; i++){ l[i].hidden = l[i].getAttribute("data-passo") !== String(n); }
+    var topo = $("testar"); topo.setAttribute("data-goatcounter-click", n === 3 ? "testar-app-conta" : "testar-app-topo");
+    topo.className = n === 2 ? "comprar leve" : "comprar"; $("c_app").hidden = n !== 3;
+    var foco = n === 1 ? l[0].querySelector("h2") : n === 2 ? $("c_preco") : $("c_numero");
+    try{ foco.focus({preventScroll: true}); }catch(e){ foco.focus(); }
+    if(n === 3 || caixa.getBoundingClientRect().top < 0){ caixa.scrollIntoView(); }
+  }
+  function falta(x){ return cent(-x) === 1 ? ", falta <b>" : ", faltam <b>"; }
+  function linha(nome, valor){ return "<div><dt>" + nome + "</dt><dd>" + valor + "</dd></div>"; }
+  function mostra(){
+    var r = faz(p, preco, mat, tempo), min = le($("c_min").value), pct = Math.round(p.margem * 100) + "%";
+    $("c_titulo").textContent = p.nome;
+    $("c_numero").innerHTML = r.sobra >= 0 ? (p.cada + (cent(r.sobra) === 1 ? ", sobra" : ", sobram") + " <b>" + brl(r.sobra) + "</b>")
+      : r.soMat >= 0 ? (p.cada + falta(r.sobra) + brl(r.sobra) + "</b> para pagar a sua hora")
+      : (p.cada + falta(r.soMat) + brl(r.soMat) + "</b> só para pagar " + p.de);
+    $("c_fonte").textContent = seus ? "Com os custos que você trocou. O resto é do nosso exemplo." : "Com os custos do nosso exemplo. Troque pelos seus aqui embaixo.";
+    $("c_linhas").innerHTML = linha("Você cobra", brl(preco)) + linha(p.leva, "- " + brl(mat)) +
+      (p.hora ? linha("Seu tempo: " + num(min) + " min, a " + brl(p.hora).replace(",00", "") + " a hora", "- " + brl(tempo)) : "") +
+      (p.taxa ? linha("Taxa da maquininha, " + num(p.taxa * 100) + "%", "- " + brl(r.taxa)) : "") +
+      linha(r.sobra >= 0 ? "Sobra" : r.soMat < 0 && tempo > 0 ? "Falta, somando o seu tempo" : "Falta", brl(r.sobra));
+    $("c_certo").innerHTML = r.bom ? "Com esses custos, sobram " + pct + " ou mais. <b>O preço está certo.</b>"
+      : "Para sobrar " + pct + ", o preço certo é <b>" + brl(r.certo) + "</b>: " + brl(cent(r.certo - preco)) + " a mais " + p.mais + ".";
+    $("c_dai").textContent = r.sobra > 0 || p.dai === 3 ? DAI[p.dai] : "";
+  }
+  function escolhe(novo){
+    p = novo; mat = p.mat; tempo = p.tempo; seus = false;
+    $("c_pergunta").textContent = "Quanto você cobra hoje " + p.onde + "?";
+    $("c_preco").value = ""; $("c_aviso").textContent = ""; $("c_meus").open = false;
+    $("c_mat_rot").textContent = p.leva + " " + p.um; $("c_mat").value = p.mat.toFixed(2).replace(".", ",");
+    $("c_min_rot").textContent = "Tempo " + p.um + ", com a hora a " + brl(p.hora).replace(",00", ""); $("c_min").value = num(p.min);
+    $("c_tempo").hidden = !p.hora;
+    conta("conta-" + p.id); vai(2);
+  }
+  P.forEach(function(x){
+    var b = document.createElement("button"); b.type = "button"; b.textContent = x.nome; b.onclick = function(){ escolhe(x); }; $("opcoes").appendChild(b);
+  });
+  Array.prototype.forEach.call(caixa.querySelectorAll("[data-vai]"), function(b){ b.onclick = function(){ vai(Number(b.getAttribute("data-vai"))); }; });
+  caixa.querySelector("form").onsubmit = function(e){
+    e.preventDefault(); var v = le($("c_preco").value);
+    if(!(v > 0)){ $("c_aviso").textContent = "Escreva só o preço, em reais."; $("c_preco").focus(); return; }
+    preco = cent(v); mostra(); conta("conta-resultado"); vai(3);
+  };
+  $("c_preco").oninput = function(){ $("c_aviso").textContent = ""; };
+  $("c_mat").oninput = $("c_min").oninput = function(){
+    var m = le($("c_mat").value), t = le($("c_min").value); if(isNaN(m) || (p.hora && isNaN(t))){ return; }
+    mat = cent(m); tempo = t === p.min ? p.tempo : cent(t / 60 * p.hora); seus = true; mostra(); conta("conta-meus-custos");
+  };
+  caixa.hidden = false;
 })();
 </script>
 <script data-goatcounter="https://margemgorda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
